@@ -1,7 +1,7 @@
 Adding a New Instrument
 =======================
 When an instrument needs to be added to the calculator, a couple of files need to be created 
-and modified to be able to integrate the new instrument to the existing calculator process. 
+and modified to be able to integrate the new instrument to the existing calculator process: 
 
 - creation of a YAML file with the name of the instrument
 - creation of a Python module with the name of the instrument
@@ -14,7 +14,7 @@ should be visible on the CLI as well as the local version of the web UI and will
 calculations when the user input parameters correspond to the instrument's operational ranges.
 It should be noted that once the required files are in place, the developer should make sure to 
 update the documentation to include the new instrument and its details, and to provide an example
-of how to use it in calculations.
+of how to use it in calculations, as detailed below.
 
 For the following sections, we will take "Example" as the name of the new instrument to be added, 
 and we will use this name in the examples provided.
@@ -23,11 +23,12 @@ and we will use this name in the examples provided.
 Creating the instrument YAML file
 ---------------------------------
 Firstly, a YAML file with the name of the instrument should be created in the 
-sub-directory called :ref:`data <atlast-sc-data-module>`. It should include details of the instrument in the 
+sub-directory called :ref:`data <atlast-sc-data-module>`. It should include the name of the instrument, the observing frequency and bandwidth ranges over which the instrument is applicable and all of the constant parameters required by the instrument module. These should be included here and read in by the module so that these constants are easy to change for testing variations of the instrument. The YAML file should be written in the 
 following format: 
 
 .. code-block:: yaml
 
+    # name and allowed_ranges are required for all instruments
     name: "Example"
     allowed_ranges:
         observing_frequency:
@@ -36,6 +37,7 @@ following format:
         bandwidth: 
             ranges: [(10.9e4-1.8e8)]
             unit: Hz
+    # Include all constant parameters required by your instrument module here
     custom_parameter_with_unit:
         values: 1.0
         unit: unit of custom parameter
@@ -49,7 +51,7 @@ There are a couple of key points to note about the format of the YAML file:
 
 - All ranges for a given parameter must be expressed in the same unit. (i.e. unit cannot be GHz 
   for the first observing frequency range, Hz for the second, etc.)
-- Any recognised *astropy* units can be used for the unit entry. 
+- Any recognised `astropy units <https://docs.astropy.org/en/stable/units/index.html>`__ can be used for the unit entry. 
 - If a parameter does not have a unit, the unit entry can be omitted.
 
 It should be noted that the order of entries in the YAML file is not important, however the format 
@@ -230,7 +232,7 @@ bandwidths.
 Add the new instrument to the documentation
 -------------------------------------------
 Once the new instrument is added to the calculator, the documentation should be updated to include
-a page for the new instrument in the ``/docs/source/calculator_info/instruments`` directory. This should include a description 
+a page for the new instrument in the ``/docs/source/calculator_info/instruments/`` directory. This should include a description 
 of the instrument, references to literature on the instrument and provide a detailed explanation of 
 the equations used to calculate the system temperature for the new instrument. The documentation should 
 contain its operational ranges, any specific parameters it has for calculations. This will help users understand the capabilities 
