@@ -3,21 +3,26 @@ import math
 import astropy.units as u
 from dataclasses import asdict
 from atlast_sc.calculator import Calculator
+from atlast_sc.core.exceptions import InstrumentNotApplicableException
 from atlast_sc.core.parameter_setup import ParameterSetup
 from pydantic import ValidationError
 from atlast_sc.core.data import Data
 
 
-def do_calculation(user_input, calculation, selected_instrument,
+def do_calculation(user_input, calculation, instrument_name="Default",
                    brightness_temperature=False):
     """
     Perform the specified calculation (sensitivity or integration time)
     """
+    calculator = _create_calculator(user_input)
     try:
-        calculator = _create_calculator(user_input)
-        calculator.chosen_instrument = selected_instrument
-    except UserInputError as e:
-        raise e
+        calculator.chosen_instrument = instrument_name
+    except KeyError as e:
+        raise UserInputError(
+            f"Unknown instrument '{instrument_name}'."
+        ) from e
+    except InstrumentNotApplicableException as e:
+        raise UserInputError(str(e)) from e
 
     func = None
     match calculation:
@@ -176,8 +181,7 @@ def get_applicable_instruments(obs_freq, bandwidth, bandwidth_unit=None):
 
 def _create_calculator(user_input):
     """
-    Create a calculator object with the specified user input and apply
-    the currently selected instrument if one has been set.
+    Create a calculator object with the specified user input.
     """
     try:
         calculator = Calculator(user_input)
