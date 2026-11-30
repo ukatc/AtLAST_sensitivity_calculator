@@ -153,12 +153,12 @@ The web client can be run locally and is also available on the `AtLAST website <
 .. image:: imgs/web-v1.png
     :alt: Version 1 of the web client
     :align: center
-    :width: 500px
+    :width: 700px
 
-.. image:: imgs/web-v2.png
+.. image:: ../user_guide/imgs/web-v2.png
     :alt: Version 2 of the web client
     :align: center
-    :width: 500px
+    :width: 700px
 
 API Updates
 +++++++++++
