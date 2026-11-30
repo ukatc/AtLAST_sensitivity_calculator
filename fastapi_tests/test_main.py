@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 from web_client.main import app
-from web_client.utils import version_num_for_url
+from atlast_sc import __version__
 
 client = TestClient(app)
 
@@ -15,7 +15,7 @@ user_input = {
     'n_pol': {'value': '2', 'unit': None}
 }
 
-version = version_num_for_url()
+version = __version__
 
 
 def test_calculate_sensitivity():
