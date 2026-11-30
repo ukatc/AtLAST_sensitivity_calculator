@@ -18,18 +18,19 @@
 - Added API requests to get applicable instruments and instrument ranges.
 - Added API requests to set instruments on the backend. 
 - Added conversion of any bandwidth unit to Hz for easier comparison in the backend.
+- Changed calculator version number retrieval technique.
 
 **Testing & Validation**
 
 - Updated test environment image version to Ubuntu 24.04 (was Ubuntu latest).
-- Updated test environment actions to v7 (was v3).
+- Updated lint test environment actions to v7 (was v3).
 - Updated test environment to Python 3.13 (was 3.10).
 - Added validation for the chosen instrument.
 - Added validation for instrument preference list.
 - Added special unit recognition (for bandwidth and sensitivity values) in validation methods.
 - Added tests for new functionalities. 
 - Populated Fast API tests.
-- Added Jupyter notebooks for demonstrating the new ALMA, ALMA WSU, MISTRAL and SRT Q Band modules.
+
 
 **Web Client**
 
@@ -47,6 +48,7 @@
 **Documentation & User Experience**
 
 - Added documentation for ALMA, ALMA WSU, MISTRAL and SRT Q Band.
+- Added Jupyter notebooks for demonstrating the new ALMA, ALMA WSU, MISTRAL and SRT Q Band modules.
 - Moved instrumentation documentation to a new 'instruments' sub-directory of 'calculator_info'.
 - Modified documentation to explain the new package structures.
 - Modified documentation to include new special units for bandwidth and sensitivity values. 
