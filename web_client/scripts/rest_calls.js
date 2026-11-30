@@ -2,7 +2,7 @@ const apiVersion = () => {
     return `v${document.getElementById('api_version').innerHTML}`;
 }
 
-const geParamValuesUnits = () => {
+const getParamValuesUnits = () => {
     const version = apiVersion();
 
     return new Promise((resolve, reject) => {
@@ -39,4 +39,60 @@ const calculate = (inputData, targetPath) => {
     });
 }
 
-export {geParamValuesUnits, calculate}
+const getInstrumentRanges = (instrumentName) => {
+    const version = apiVersion();
+    const params = new URLSearchParams();
+    params.append('instrument_name', instrumentName);
+
+    return new Promise((resolve, reject) => {
+        $.ajax({
+            url: `/${version}/get-instrument/ranges?${params.toString()}`,
+            type: 'GET',
+            success: function(data) {
+                resolve(data);
+            },
+            error: function(error) {
+                reject(error);
+            }
+        });
+    });
+}
+
+const setApplicableInstruments = (inputData) => {
+    const version = apiVersion();
+    return new Promise((resolve, reject) => {
+        $.ajax({
+            url: `/${version}/set-instrument/applicable-instruments`,
+            type: 'POST',
+            data: JSON.stringify(inputData),
+            contentType: 'application/json',
+            success: function(data) {
+                resolve(data);
+            },
+            error: function(error) {
+                reject(error);
+            }
+        });
+    });
+}
+
+const convertVelocityToFrequency = (inputData) => {
+    const version = apiVersion();
+    return new Promise((resolve, reject) => {
+        $.ajax({
+            url: `/${version}/set-instrument/convert-velocity`,
+            type: 'POST',
+            data: JSON.stringify(inputData),
+            contentType: 'application/json',
+            success: function(data) {
+                resolve(data);
+            },
+            error: function(error) {
+                reject(error);
+            }
+        });
+    });
+}
+
+export {getParamValuesUnits, calculate, getInstrumentRanges,
+        setApplicableInstruments, convertVelocityToFrequency};
