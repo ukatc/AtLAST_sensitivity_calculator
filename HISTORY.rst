@@ -19,6 +19,7 @@
 - Added API requests to set instruments on the backend. 
 - Added conversion of any bandwidth unit to Hz for easier comparison in the backend.
 - Changed calculator version number retrieval technique.
+- Updated Python, Astropy, Numpy, SciPy, Pydantic, Uvicorn, and other related package versions.
 
 **Testing & Validation**
 
