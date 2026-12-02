@@ -34,7 +34,7 @@ where
 * :math:`A_\mathrm{g}` is the geometric dish area
 * :math:`T_\mathrm{sys}` is the system temperature
 
-The system temperature is calculated differently depending on which instrument is selected for the calculation. Examples of existing instruments for other telescopes have been included in the sensitivity calculator. Specifically, we have initially included examples of heterodyne spectroscopic instruments (:doc:`CHAI <instruments/chai_tsys>`, :doc:`FINER <instruments/finer_tsys>`, :doc:`SEPIA <instruments/sepia_tsys>`, :doc:`ALMA and ALMA WSU <instruments/alma_tsys>`), a LEKID based continuum instrument (:doc:`MUSCAT <instruments/muscat_tsys>`) and a MKID based IFU (:doc:`TIFUUN <instruments/tifuun_tsys>`). There is also the capability to add further instruments to this, as described in :doc:`adding a new instrument <../developer_guide/adding_new_instrument>`. The calculator automatically selects the instrument based on the requested observing frequency and channel bandwidth as described in the :doc:`instrument overview <instrument_overview>`.
+In the updated AtLAST sensitivity calculator, the system temperature is calculated differently depending on which instrument is selected for the calculation. Examples of existing instruments for other telescopes have been included in the sensitivity calculator. Specifically, we have initially included examples of heterodyne spectroscopic instruments (:doc:`CHAI <instruments/chai_tsys>`, :doc:`FINER <instruments/finer_tsys>`, :doc:`SEPIA <instruments/sepia_tsys>`, :doc:`ALMA and ALMA WSU <instruments/alma_tsys>`), a LEKID based continuum instrument (:doc:`MUSCAT <instruments/muscat_tsys>`) and a MKID based IFU (:doc:`TIFUUN <instruments/tifuun_tsys>`). There is also the capability to add further instruments to this, as described in :doc:`adding a new instrument <../developer_guide/adding_new_instrument>`. The calculator automatically selects the instrument based on the requested observing frequency and channel bandwidth as described in the :doc:`instrument overview <instrument_overview>`.
 
 For the parameter space in which there is no pre-defined instrument that can be used to calculate the telescope sensitivity, we default to the more generic representation of a coherent receiver with a specified receiver temperature. This setup is valid for all ranges of observing frequency and bandwidth, and from it, the system temperature is calculated as:
 
@@ -56,14 +56,14 @@ Here, :math:`O(\nu, T)` converts a physical temperature to a Rayleigh-Jeans brig
 
 where :math:`\nu` is the frequency of the observation and :math:`h` is the Planck constant.
 
-The receiver temperature is the only instrument dependent component of the above equation, and we assume a reasonably efficient instrument near the quantum limit. Specifically:
+The receiver temperature is the only instrument dependent component of the above equation, and we assume a reasonably efficient instrument near the quantum limit for parts of parameter space with no applicable instrument specification. Specifically:
 
 .. math::
     T_{rx} = \frac{5h\nu}{k}
 
 where the factor 5 is a conservative estimate of how close to the quantum limit receivers can get. The fundamental limit achievable when including mixer and local oscillator terms is 3, but most receivers do not achieve that efficiency.
 
-The sky temperature is calculated as:
+The second term in the above equation, the sky temperature, is calculated as:
 
 .. math::
     T_{sky} = (1-\mathfrak{t})\times T_{atm} + \mathfrak{t} O(\nu, T_\mathrm{cmb})
@@ -94,7 +94,7 @@ where the exponential term accounts for Ruze losses due to the RMS surface accur
 * :math:`\eta_{pol}` is the polarisation efficiency
 * :math:`\eta_{block}` is the lowered efficiency due to blocking
 
-The values of these efficiencies used in the calculator can be found via the telescope parameters in the tables in :doc:`calculation_inputs`, by issuing the ``calculator.telescope_and_environment.show()`` command after creating a calculator instance in python, or by inspecting the values in ``data.py`` in the source code.
+The values of these efficiencies used in the calculator can be found via the telescope parameters in the tables in :doc:`calculation_inputs`, by issuing the ``calculator.telescope_and_environment.show()`` command after creating a calculator instance in python, or by inspecting the values in ``data.py`` in the source code. These efficiency values can be modified by the user if required.
 
 .. _section_broadband:
 

@@ -1,9 +1,9 @@
 Instrument Overview
 ===================
 
-At the current stage of development, we are a long way from knowing any precise details of the instrument suite available on AtLAST. Nevertheless, we expect to see a variety of spectrometers, IFUs and continuum cameras. As our default instrument, we use a generic coherent receiver with a noise equivalent temperature of :math:`5h\nu/k`.
+At the current stage of development, we are a long way from knowing any precise details of the instrument suite available on AtLAST. Nevertheless, we expect to see a variety of spectrometers, IFUs and continuum cameras.
 
-To go beyond this, in order to approximate the future instrumentation available on AtLAST, we have worked with instrument teams that are designing the latest instruments for single-dish sub-mm and mm telescopes. This is in no way to suggest that these particular instruments will be available on AtLAST, but by representing these in our calculator, we aim to provide examples of what could achieved by using the most cutting-edge instruments on a telescope with a 50m primary mirror. The first instruments implemented are shown in the following table, although further instruments will be added and the full list of currently implemented instruments can be seen at the bottom of the page.
+To go beyond these basic principles and approximate the future AtLAST instrument suite, we have worked with teams designing instruments for single-dish sub-mm and mm telescopes to understand their details and noise properties. This is in no way to suggest that these particular instruments will be available on AtLAST, but by representing these instrument types in our calculator, we aim to provide examples of what could be achieved by using the most cutting-edge instruments on a telescope with a 50m primary mirror. The first instruments implemented in the sensitivity calculator are shown in the following table, although further instruments can be added and the full list of currently implemented instruments can be seen at the bottom of the page.
 
 .. csv-table::
     :header: "Name", "Telescope", "Project page"
@@ -19,7 +19,7 @@ To go beyond this, in order to approximate the future instrumentation available 
 Observing frequency and channel bandwidth ranges
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Each instrument has a specified range of frequencies, :math:`\nu`, and bandwidths, :math:`\Delta\nu`, (note by bandwidth here we mean either the continuum bandwidth or the desired spectral resolution) as shown in the table and plot below. The calculator will select the appropriate instrument based on the user input frequency and bandwidth, with the default heterodyne being selected for any regions of parameter space not covered by the following instruments. For cases where two or more instruments overlap in parameter space, an arbitrary instrument will be selected. This can then be changed by the user as described in the :ref:`user guide <section_instrument_selection>`.
+Each instrument has a specified range of observing frequencies, :math:`\nu`, and bandwidths, :math:`\Delta\nu`, (note by bandwidth here we mean either the continuum bandwidth or the desired single-channel spectral resolution) as shown in the table and plot below. The calculator will select the appropriate instrument based on the user input frequency and bandwidth, with the default coherent receiver being selected for any regions of parameter space not covered by the following instruments. For cases where two or more instruments overlap in parameter space, an arbitrary instrument will be selected. This can then be changed by the user as described in the :ref:`user guide <section_instrument_selection>`.
 
 +--------+-----------------------+-----------------------+----------------------------+----------------------------+
 | Name   | Min :math:`\nu` (GHz) | Max :math:`\nu` (GHz) | Min :math:`\Delta\nu`      | Max :math:`\Delta\nu`      |

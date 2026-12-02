@@ -2,7 +2,7 @@ Sensitivity Calculator Installation
 ===================================
 
 The Sensitivity Calculator Python package can be installed from the `UKATC
-AtLast Sensitivity Calculator GitHub repository <https://github.com/ukatc/AtLAST_sensitivity_calculator>`__.
+AtLAST Sensitivity Calculator GitHub repository <https://github.com/ukatc/AtLAST_sensitivity_calculator>`__.
 
 .. _installing from git:
 
@@ -13,8 +13,9 @@ Before you begin
 ^^^^^^^^^^^^^^^^
 
 It is strongly recommended that you create a separate environment for your work using your
-preferred environment management tool. We have tested the installation procedure with `conda <https://docs.conda.io/en/latest/>`__, and `mamba <https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html>`__, although it may work with other tools. For instance, if you are using conda you can create an 
-environment with:
+preferred environment management tool. We have tested the installation procedure with `conda <https://docs.conda.io/en/latest/>`__ and `mamba <https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html>`__. Other tools may also work.
+
+Using conda, you can create an environment with:
 
 .. code-block:: bash
 
@@ -31,14 +32,7 @@ After the environment is created, activate it with:
    conda activate atlast
 
 
-If you want to install into an environment that you are already using, you can check your version of Python by
-typing:
-
-.. code-block:: bash
-
-    python -V
-
-Installing the sensitivity calculator Python package
+Installing the Sensitivity Calculator Python package
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Once you have created and activated your environment, install the Sensitivity Calculator Python package from the
@@ -60,7 +54,7 @@ The above installs the minimal set of packages required for the calculator to pe
 
 The equivalent ``pip install`` command would work equally well in the conda environment.
 
-*Known Errors:*
+*Known Issues:*
 
 .. code-block:: bash 
 
