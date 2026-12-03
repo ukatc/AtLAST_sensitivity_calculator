@@ -1,12 +1,12 @@
 Quickstart guide
 ================
 
-This guide demonstrates how to install the calculator as a python package and run it to get a quick result. 
+The AtLAST Sensitivity Calculator is available as both a web form and a Python package. To use the web form, visit the `AtLAST Sensitivity Calculator website <https://senscalc.atlast.uio.no/>`__. This Quickstart guide shows how to install and use the Python package.
 
 Installing the Python package from Git
 --------------------------------------
 
-We recommend creating a fresh environment before installing using pip. Here we assume conda as the environment manager, although the code will also install into environments created using other environment managers.
+We recommend creating a fresh environment before installing using pip. Here we assume conda as the environment manager. See the :doc:`installation guide <../user_guide/python_package_installation>` for more detailed instructions on setting up the calculator environment.
 
 .. code-block:: bash
 

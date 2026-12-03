@@ -2,7 +2,7 @@
 AtLAST Sensitivity Calculator
 =============================
 
-The Atacama Large Aperture Submillimeter Telescope (AtLAST) is a project to build a new 50m single-dish telescope to observe at sub-mm wavelengths that is currently in the design study phase. For further details on the project, see https://www.atlast.uio.no/.
+The Atacama Large Aperture Submillimeter Telescope (AtLAST) is a project to build a new 50m single-dish telescope to observe at sub-mm wavelengths that is currently under development. For further details on the project, see https://www.atlast.uio.no/.
 
 The AtLAST Sensitivity Calculator can be used to calculate the required on source exposure time per pointing to achieve a given sensitivity or, conversely, the sensitivity obtained for a given exposure time. The sensitivity calculator is designed on our current best estimates for the telescope and instrument parameters, but these are likely to be refined as the project develops.
 
@@ -21,7 +21,7 @@ This guide shows how to quickly install and use the sensitivity calculator to ca
 About the Sensitivity Calculator
 --------------------------------
 
-This chapter provides information on the inner workings of the calculator. :doc:`The sensitivity calculation <calculator_info/sensitivity>` describes the overriding equations for calculating the sensitivity. :doc:`Calculation inputs <calculator_info/calculation_inputs>` lists the calculator parameters (both the user inputs and those of the telescope) along with their default values and units. :doc:`Weather <calculator_info/weather>` describes the atmospheric model and how this is used in the equations. :doc:`Instrument overview <calculator_info/instrument_overview>` describes how we represent instruments in the calculator. There are then separate pages for each of the instruments with further details of the instrument and the equations specific to them.
+This chapter provides information on the inner workings of the calculator. :doc:`The sensitivity calculation <calculator_info/sensitivity>` describes the overriding equations for calculating the sensitivity. :doc:`Calculation inputs <calculator_info/calculation_inputs>` lists the calculator parameters (both the user inputs and those of the telescope) along with their default values and units. :doc:`Weather <calculator_info/weather>` describes the atmospheric model and how this is used in the equations. :doc:`Instrument overview <calculator_info/instrument_overview>` describes how we represent instruments in the calculator. There are then separate pages for each of the instruments with further details of the instruments and the equations specific to them.
 
 .. toctree::
    :maxdepth: 3
