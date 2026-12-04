@@ -177,7 +177,7 @@ class TestCalculator:
             ('dish_radius', 30 * u.m, True, does_not_raise(),False),
             ('eta_eff', 0.7, True, does_not_raise(),False),
             ('eta_ill', 0.7, True, does_not_raise(),False),
-            ('eta_spill', 0.7, False, pytest.raises(AttributeError),False),
+            ('eta_spill', 0.7, True, does_not_raise(),False),
             ('T_cmb', 10 * u.K, False, pytest.raises(AttributeError),False),
             ('T_amb', 100 * u.K, True, does_not_raise(),False),
             ('eta_block', 0.7, False, pytest.raises(AttributeError),False),
@@ -188,7 +188,8 @@ class TestCalculator:
             ('eta_eff', 0, False, pytest.raises(ValueOutOfRangeException),False),
             # default values with 0.002 K T_amb results in too large noise temp 
             ('T_amb', 0.002 * u.K, True, pytest.raises(ValueError),False),
-            ('eta_ill', 1.1, False, pytest.raises(ValueOutOfRangeException),False)
+            ('eta_ill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
+            ('eta_spill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
         ]
     )
     def test_update_properties_telescope_and_environment(self, param, new_value,

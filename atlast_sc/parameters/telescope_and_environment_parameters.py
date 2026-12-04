@@ -78,6 +78,14 @@ class TelescopeAndEnvironmentParameters:
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_spill.value
     
+    @eta_spill.setter
+    @Decorators.validate_and_update_params
+    def eta_spill(self, value):
+        """
+        Get the spillover efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_spill.value = value
+    
     @property
     def eta_block(self):
         """

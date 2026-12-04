@@ -219,7 +219,11 @@ class Data:
 
     # Spillover Efficiency
     eta_spill = DataType(
-        default_value=0.95
+        default_value=0.95,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Lowered efficiency due to blocking
