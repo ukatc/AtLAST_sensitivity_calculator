@@ -82,7 +82,7 @@ class TelescopeAndEnvironmentParameters:
     @Decorators.validate_and_update_params
     def eta_spill(self, value):
         """
-        Get the spillover efficiency
+        Set the spillover efficiency
         """
         self._param_setup.calculation_inputs.telescope_and_environment.eta_spill.value = value
     
@@ -92,6 +92,14 @@ class TelescopeAndEnvironmentParameters:
         Get the lowered efficiency due to blocking
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_block.value
+
+    @eta_block.setter
+    @Decorators.validate_and_update_params
+    def eta_block(self, value):
+        """
+        Set the spillover efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_block.value = value
     
     @property
     def eta_pol(self):

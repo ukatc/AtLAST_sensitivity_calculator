@@ -228,7 +228,11 @@ class Data:
 
     # Lowered efficiency due to blocking
     eta_block = DataType(
-        default_value=0.94
+        default_value=0.94,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Polarisation Efficiency

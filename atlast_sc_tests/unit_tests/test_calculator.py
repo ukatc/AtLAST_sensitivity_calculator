@@ -180,7 +180,7 @@ class TestCalculator:
             ('eta_spill', 0.7, True, does_not_raise(),False),
             ('T_cmb', 10 * u.K, False, pytest.raises(AttributeError),False),
             ('T_amb', 100 * u.K, True, does_not_raise(),False),
-            ('eta_block', 0.7, False, pytest.raises(AttributeError),False),
+            ('eta_block', 0.7, True, does_not_raise(),False),
             ('eta_pol', 0.7, False, pytest.raises(AttributeError),False),
 
             # default values with 1700 micron surface_rms results in divide by 0
@@ -190,6 +190,7 @@ class TestCalculator:
             ('T_amb', 0.002 * u.K, True, pytest.raises(ValueError),False),
             ('eta_ill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
             ('eta_spill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
+            ('eta_block', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
         ]
     )
     def test_update_properties_telescope_and_environment(self, param, new_value,
