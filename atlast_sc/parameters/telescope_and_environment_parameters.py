@@ -117,7 +117,7 @@ class TelescopeAndEnvironmentParameters:
         self._param_setup.calculation_inputs.telescope_and_environment.eta_pol.value = value
     
     ##############################################################
-    # Getters for environment parameters #
+    # Getters and setters for environment parameters #
     ##############################################################
 
     @property
