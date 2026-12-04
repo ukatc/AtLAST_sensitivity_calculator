@@ -116,6 +116,15 @@ class TestCalculator:
     def test_initialize_calculator_invalid(self, user_input, expected_raises):
         with expected_raises:
             Calculator(user_input=user_input)
+
+    def test_initialize_calculator_rejects_t_cmb_override(self):
+        with pytest.raises(ValueError, match='T_cmb is fixed and cannot be set'):
+            Calculator(
+                telescope_and_environment={
+                    'T_cmb': {'value': 3, 'unit': 'K'}
+                }
+            )
+
     # TO DO: Add unit tests for the case where finetune=True
     @pytest.mark.parametrize(
         'param,new_value,derived_params_recalculated,expected_raises,finetuned',
