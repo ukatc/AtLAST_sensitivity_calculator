@@ -48,6 +48,14 @@ class TelescopeAndEnvironmentParameters:
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_eff.value
     
+    @eta_eff.setter
+    @Decorators.validate_and_update_params
+    def eta_eff(self, value):
+        """
+        Set the forward efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_eff.value = value
+    
     @property
     def eta_ill(self):
         """

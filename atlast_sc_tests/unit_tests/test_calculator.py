@@ -11,7 +11,7 @@ from atlast_sc_tests.utils import does_not_raise
 
 from atlast_sc.core.parameter_setup import ParameterSetup
 from atlast_sc.core.models import DerivedParams, CalculationInput
-from atlast_sc.core.exceptions import InstrumentNotApplicableException
+from atlast_sc.core.exceptions import InstrumentNotApplicableException, ValueOutOfRangeException
 
 class TestCalculator:
 
@@ -174,18 +174,20 @@ class TestCalculator:
         [
             # Telescope and environment
             ('surface_rms', 10 * u.micron, True, does_not_raise(),False),
-            # default values with 1700 micron surface_rms results in divide by 0
-            ('surface_rms', 1700 * u.micron, True, pytest.raises(ValueError),False),
             ('dish_radius', 30 * u.m, True, does_not_raise(),False),
-            ('eta_eff', 0.7, False, pytest.raises(AttributeError),False),
+            ('eta_eff', 0.7, True, does_not_raise(),False),
             ('eta_ill', 0.7, False, pytest.raises(AttributeError),False),
             ('eta_spill', 0.7, False, pytest.raises(AttributeError),False),
             ('T_cmb', 10 * u.K, False, pytest.raises(AttributeError),False),
             ('T_amb', 100 * u.K, True, does_not_raise(),False),
-            # default values with 0.002 K T_amb results in too large noise temp 
-            ('T_amb', 0.002 * u.K, True, pytest.raises(ValueError),False),
             ('eta_block', 0.7, False, pytest.raises(AttributeError),False),
-            ('eta_pol', 0.7, False, pytest.raises(AttributeError),False)
+            ('eta_pol', 0.7, False, pytest.raises(AttributeError),False),
+
+            # default values with 1700 micron surface_rms results in divide by 0
+            ('surface_rms', 1700 * u.micron, True, pytest.raises(ValueError),False),
+            ('eta_eff', 0, False, pytest.raises(ValueOutOfRangeException),False),
+            # default values with 0.002 K T_amb results in too large noise temp 
+            ('T_amb', 0.002 * u.K, True, pytest.raises(ValueError),False)
         ]
     )
     def test_update_properties_telescope_and_environment(self, param, new_value,

@@ -201,7 +201,11 @@ class Data:
 
     # Forward Efficiency - 0.95 based on ALMA Memo 602(https://library.nrao.edu/public/memos/alma/main/memo602.pdf), page 8
     eta_eff = DataType(
-        default_value=0.95
+        default_value=0.95,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Illumination Efficiency
