@@ -152,6 +152,10 @@ class Efficiencies:
             eta_block * \
             np.exp(-(4 * np.pi * surface_rms / wavelength)**2)
 
+        if float(eta_a_quantity.value) == 0.0:
+            raise ValueError("A modified parameter input has resulted in eta_a (dish efficiency) value of 0. " \
+            "Please check your modified parameter values and try again.")
+
         return eta_a_quantity.value
 
 

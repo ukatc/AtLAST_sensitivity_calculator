@@ -173,8 +173,9 @@ class TestCalculator:
         'param,new_value,derived_params_recalculated,expected_raises,finetuned',
         [
             # Telescope and environment
-            ('surface_rms', 10 * u.micron, False,
-             pytest.raises(AttributeError),False),
+            ('surface_rms', 10 * u.micron, True, does_not_raise(),False),
+            # obs_freq at default (406 GHz) with 1700 micron surface_rms results in divide by 0
+            ('surface_rms', 1700 * u.micron, True, pytest.raises(ValueError),False),
             ('dish_radius', 30 * u.m, True, does_not_raise(),False),
             ('eta_eff', 0.7, False, pytest.raises(AttributeError),False),
             ('eta_ill', 0.7, False, pytest.raises(AttributeError),False),

@@ -171,7 +171,12 @@ class Data:
     # design requirements
     surface_rms = DataType(
         default_value=25,
-        default_unit=str(u.micron)
+        default_unit=str(u.micron),
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=float("inf"),
+        upper_value_is_ceil=True,
+        units=[str(u.micron)]
     )
 
     # radius of the primary mirror

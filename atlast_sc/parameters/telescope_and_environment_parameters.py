@@ -15,6 +15,15 @@ class TelescopeAndEnvironmentParameters:
         Get the surface smoothness of the instrument
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.surface_rms.value
+
+    @surface_rms.setter
+    @Decorators.validate_and_update_params
+    def surface_rms(self, value):
+        """
+        Set the surface smoothness of the instrument
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.surface_rms.value = value
+        self._param_setup.calculation_inputs.telescope_and_environment.surface_rms.unit = value.unit
     
     @property
     def dish_radius(self):
