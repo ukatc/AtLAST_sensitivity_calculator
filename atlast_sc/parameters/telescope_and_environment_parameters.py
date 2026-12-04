@@ -108,6 +108,14 @@ class TelescopeAndEnvironmentParameters:
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_pol.value
     
+    @eta_pol.setter
+    @Decorators.validate_and_update_params
+    def eta_pol(self, value):
+        """
+        Set the polarisation efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_pol.value = value
+    
     ##############################################################
     # Getters for environment parameters #
     ##############################################################

@@ -237,7 +237,11 @@ class Data:
 
     # Polarisation Efficiency
     eta_pol = DataType(
-        default_value=0.995
+        default_value=0.995,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Temperature of the CMB
