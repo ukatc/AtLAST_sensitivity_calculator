@@ -93,6 +93,16 @@ class TelescopeAndEnvironmentParameters:
         Get the average ambient temperature
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.T_amb.value
+    
+    @T_amb.setter
+    @Decorators.validate_and_update_params
+    def T_amb(self, value):
+        """
+        Set the average ambient temperature
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.T_amb.value = value
+        self._param_setup.calculation_inputs.telescope_and_environment.T_amb.unit = value.unit
+    
         
     def show(self):
         for name in dir(self.__class__):

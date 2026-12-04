@@ -191,7 +191,12 @@ class Data:
     # Average ambient Temperature
     t_amb = DataType(
         default_value=270,
-        default_unit=str(u.K)
+        default_unit=str(u.K),
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=float("inf"),
+        upper_value_is_ceil=True,
+        units=[str(u.K)]
     )
 
     # Forward Efficiency - 0.95 based on ALMA Memo 602(https://library.nrao.edu/public/memos/alma/main/memo602.pdf), page 8

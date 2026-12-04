@@ -15,6 +15,10 @@ def noise_temperature(temperature, frequency):
     """
     ratio = (constants.h*frequency)/(constants.k_B*temperature)
     noise_temp = temperature*(ratio/np.expm1(ratio))
+    if noise_temp == 0:
+        raise ValueError("A modified parameter input has resulted in noise temperature " +
+                         "value of 0. Please check your modified parameter values and try " + 
+                         "again.")
     return noise_temp
 
 class AtmosphereParams:

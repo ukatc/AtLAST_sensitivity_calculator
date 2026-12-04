@@ -174,14 +174,16 @@ class TestCalculator:
         [
             # Telescope and environment
             ('surface_rms', 10 * u.micron, True, does_not_raise(),False),
-            # obs_freq at default (406 GHz) with 1700 micron surface_rms results in divide by 0
+            # default values with 1700 micron surface_rms results in divide by 0
             ('surface_rms', 1700 * u.micron, True, pytest.raises(ValueError),False),
             ('dish_radius', 30 * u.m, True, does_not_raise(),False),
             ('eta_eff', 0.7, False, pytest.raises(AttributeError),False),
             ('eta_ill', 0.7, False, pytest.raises(AttributeError),False),
             ('eta_spill', 0.7, False, pytest.raises(AttributeError),False),
             ('T_cmb', 10 * u.K, False, pytest.raises(AttributeError),False),
-            ('T_amb', 100 * u.K, False, pytest.raises(AttributeError),False),
+            ('T_amb', 100 * u.K, True, does_not_raise(),False),
+            # default values with 0.002 K T_amb results in too large noise temp 
+            ('T_amb', 0.002 * u.K, True, pytest.raises(ValueError),False),
             ('eta_block', 0.7, False, pytest.raises(AttributeError),False),
             ('eta_pol', 0.7, False, pytest.raises(AttributeError),False)
         ]
