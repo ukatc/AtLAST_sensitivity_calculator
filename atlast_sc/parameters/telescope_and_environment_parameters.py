@@ -63,6 +63,14 @@ class TelescopeAndEnvironmentParameters:
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_ill.value
     
+    @eta_ill.setter
+    @Decorators.validate_and_update_params
+    def eta_ill(self, value):
+        """
+        Get the illumination efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_ill.value = value
+    
     @property
     def eta_spill(self):
         """

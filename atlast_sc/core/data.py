@@ -210,7 +210,11 @@ class Data:
 
     # Illumination Efficiency
     eta_ill = DataType(
-        default_value=0.8
+        default_value=0.8,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Spillover Efficiency
