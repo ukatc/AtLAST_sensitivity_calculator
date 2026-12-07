@@ -37,7 +37,7 @@ also provides utility tools for reading input data from a file and writing outpu
 to file.
 
 The following documentation describes the contents of the python package,
-information on using the Python package is provided :doc:`through this link to the user guide <../user_guide/using_the_calculator>`.
+information on using the Python package is provided :doc:`through this link to the user guide <../user_guide/usage>`.
 
 Modules
 ^^^^^^^
