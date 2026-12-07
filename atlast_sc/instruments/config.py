@@ -21,9 +21,6 @@ class InstrumentConfig:
         SRTQband_instrument = {'class': 'SRTQband.py', 'data': 'SRTQband.yaml'}
         alma_instrument = {'class': 'Alma.py', 'data': 'Alma.yaml'}
         alma_wsu_instrument = {'class': 'Alma_wsu.py', 'data': 'Alma_wsu.yaml'}
-        SRTQband_instrument = {'class': 'SRTQband.py', 'data': 'SRTQband.yaml'}
-
-
         # TODO: Add your custom instrument here.
         
         available_instruments = [
