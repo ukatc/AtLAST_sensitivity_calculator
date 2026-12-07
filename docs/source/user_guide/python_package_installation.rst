@@ -13,7 +13,7 @@ Before you begin
 ^^^^^^^^^^^^^^^^
 
 It is strongly recommended that you create a separate environment for your work using your
-preferred environment management tool. We have tested the installation procedure with `conda <https://docs.conda.io/en/latest/>`__, and `mamba <https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html>`, although it may work with other tools. For instance, if you are using conda you can create an 
+preferred environment management tool. We have tested the installation procedure with `conda <https://docs.conda.io/en/latest/>`__, and `mamba <https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html>`__, although it may work with other tools. For instance, if you are using conda you can create an 
 environment with:
 
 .. code-block:: bash

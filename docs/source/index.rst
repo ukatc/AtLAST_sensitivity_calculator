@@ -12,9 +12,11 @@ Quickstart Guide
 This guide shows how to quickly install and use the sensitivity calculator to calculate a sensitivity for a given integration time and an integration time for a given sensitivity.
 
 .. toctree::
+   :maxdepth: 3
    :caption: Quickstart Guide
 
-   quickstart
+   quickstart_guide/quickstart
+   quickstart_guide/whats_new
 
 About the Sensitivity Calculator
 --------------------------------
@@ -55,6 +57,7 @@ This chapter describes how to use the calculator as a Python package in :doc:`us
    user_guide/usage
    user_guide/input_and_output_files
    user_guide/running_the_web_client
+   user_guide/using_web_client
 
 Developer Guide
 ---------------
