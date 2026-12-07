@@ -27,92 +27,86 @@ The sections below describe the package's modules and classes. For instructions
 on using the ``atlast_sc`` Python package in an application or script, see the
 :doc:`Python package user guide <../user_guide/using_the_calculator>`.
 
-Modules
-^^^^^^^
-Below is an overview description of each of the packages and modules included in the
+Packages and modules
+^^^^^^^^^^^^^^^^^^^^
+Below is an overview of each package and module included in the
 ``atlast_sc`` package. More detailed information on parameters and relationships is provided in the
 :doc:`Public API <../code_docs/public_api>` and :doc:`UML diagrams <../code_docs/uml>`
 sections.
 
-calculator
-++++++++++
+
+Calculator module
++++++++++++++++++
 This module contains the main ``Calculator`` class that provides the interface
 for performing sensitivity and integration time calculations. A ``Calculator``
 object may be instantiated with user input parameters, telescope and environment
-parameters, and finetune constructor. Alternatively, it can be instantiated with
-the respective default constructors.
+parameters, and an optional fine-tuning setting. Alternatively, it can be
+instantiated with the default configuration.
 
-This module provides methods exclusively for calculating sensitivity and integration time.
-It retrieves parameter sets, including user inputs, telescope and environmental
-conditions, and derived parameters through the parameter setup object. This design
-simplifies the process for users by providing a unified interface to access information 
-from each parameter class. This module also allows the user to modify instrument preference
-order and select a specific instrument to use in the calculations. 
 
-core
-++++
-This package contains the core classes that are used throughout the calculator. The core 
-classes include the ``ParameterSetup``, ``Data``, ``Validator``, ``Instrument``, various 
-model, exception, and utility classes. This package serves as the foundation location for the 
-calculator functionality, providing the necessary structure for performing calculations 
-and managing parameters. 
+Core package
+++++++++++++
+This package contains the core modules (data, models, exceptions, utilities) and core classes 
+(``ParameterSetup`` and ``Instrument``) used throughout the calculator. Together, these components
+provide the data structures and functionality the calculator relies on to manage parameters and
+perform calculations.
 
-parameter_setup
-+++++++++++++++
-This class resides in the ``core`` package and serves as a centralised container for storing and
-accessing the values of each parameter in the following parameter classes:
-- user input parameters
-- telescope and environment parameters
-- derived parameters
-
-When a parameter is updated in its respective class, the new value of the parameter 
-can be retrieved through this class. It provides access to all models used in 
-calculations and methods for operations related to identifying applicable instruments. 
-This class also stores a copy of the parameter values used to initialize the calculator, 
-allowing the user to revert to the initial state.
-
-This class also contains methods for choosing applicable instruments based on the user input 
-parameters, and for validating the user input parameters against the allowed ranges for each 
-instrument. The calculator will use the first applicable instrument for calculations, and if 
-there are no applicable instruments, it will proceed with the Default instrument. The calculator
-will be accessing the instrument classes and their methods through this class.
 
 .. _atlast-sc-data-module:
 
-data
-++++
+**Data module**
+~~~~~~~~~~~~~~~
 The ``Data`` class stores all of the configuration information for each of the user input, 
 telescope and environment parameters and subsequently derived parameters used in and by the calculator.
 
 The ``Validator`` class provides methods for validating data provided to the calculator.
 
-They both reside in the ``core`` package.
 
-
-models
-++++++
-This module resides in the ``core`` package and contains model definitions that describe the 
-structure of the data provided to the calculator. The module uses the ``pydantic`` library; 
-models within the module inherit from the pydantic ``BaseModel``. Custom validation methods
+**Models module**
+~~~~~~~~~~~~~~~~~
+This module contains model definitions that describe the 
+structure of the data provided to the calculator. It uses the ``pydantic`` library where
+models within the module are inherited from the pydantic ``BaseModel``. Custom validation methods
 within the models ensure that input data is of the right type and satisfies the
-constraints defined in the ``data.Data`` class.
+constraints defined in their respective models.
+
+**Exceptions module**
+~~~~~~~~~~~~~~~~~~~~~
+This module contains the data validation exception and warning classes so that the user is 
+informed about why their setup cannot generate a valid calculator setup or calculation output.
+
+**Utility module**
+~~~~~~~~~~~~~~~~~~
+This is a utility module that contains classes and methods used 
+throughout the application. The contents include helper methods for validating and updating parameters,
+performing unit conversions, and file input/output methods for reading and writing data to files.
+
+
+**Parameter setup**
+~~~~~~~~~~~~~~~~~~~
+This class provides a central access point for storing and retrieving values
+for the parameters in the following groups:
+
+- User input parameters
+- Telescope and environment parameters
+- Derived parameters
+
+When a parameter is updated in its respective class, the new value of the parameter 
+can be retrieved through this class. It provides access to all models used in 
+calculations, computes the derived parameter values, and provides methods for
+identifying applicable instruments. This class also stores a copy of the parameter 
+values used to initialize the calculator, allowing the user to revert to the initial state.
+
+This class contains methods for choosing applicable instruments based on the user input 
+parameters, and for validating the user input parameters against the allowed ranges for each 
+instrument. The calculator accesses the instrument classes and their methods 
+through this class. 
 
 .. _atlast-sc-instruments-module:
 
-exceptions
-++++++++++
-This module resides in the ``core`` package and contains the data validation exception and 
-warning classes so that the user is informed about why their setup cannot generate a valid output.
-
-utils
-+++++
-This is a utility module that resides in the ``core`` package and contains classes and methods used 
-throughout the application. The contents include helper methods for validating and updating parameters,
-performing unit conversions, and file input/output methods for reading and writing data to file.
-
-instruments
-+++++++++++
-This module contains the instrument data and classes used in the calculator, as well as the
+Instruments package
+++++++++++++++++++++
+This package contains the instrument data and classes used in the calculator, as well as the
 configuration class. The configuration class is the interface in which the developer can add 
 a new instrument to the calculator, change the instrument preference order, and contains methods
 for reading in the instrument data from the YAML files, validating the data, and populating the
@@ -124,26 +118,26 @@ inherits from the base ``Instrument`` class in the core package, which contains 
 parameters common to all instruments. An instrument class can contain any instrument specific 
 parameters and methods that are required for the calculations.
 
-parameters
-++++++++++
-This module contains classes that logically group parameters for use in the calculations. 
+Parameters package
+++++++++++++++++++
+This package contains classes that logically group parameters for use in the calculations. 
 The parameter classes are ``UserInputParams``, ``TelescopeEnvironmentParams``, and ``DerivedParameters``. 
 These classes are accessed within the calculator through the ``ParameterSetup`` class in the core
 package, and are used to store and access the values of each parameter within the parameter classes. 
-The parameter classes also contain methods for validating and updating parameter values, and 
-performing unit conversions when necessary.
+The parameter classes provide access to parameter values and methods for validating and updating them.
 
-derived_groups
-++++++++++++++
-This module is in the ``parameters`` package and contains classes that logically group parameters 
+
+**Derived parameter groups**
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This module contains classes that logically group parameters 
 derived by the calculator for use in the calculations. Derived parameters are those that are dependent 
 on the data provided to the calculator (user input and telescope and environmental properties). 
 They are calculated at runtime when the calculator is instantiated, and when any of the 
-independent parameters are updated.
+modifiable parameters are updated.
 
 The derived group classes are ``AtmosphereParams``, ``Efficiencies``, and
-``Temperatures``. Although these classes are accessible via the public API, they
-are primarily intended to be used internally.
+``Temperatures``. These classes support the calculator’s internal derivations 
+and are not intended as part of its supported public API.”
 
 .. _class structure:
 
