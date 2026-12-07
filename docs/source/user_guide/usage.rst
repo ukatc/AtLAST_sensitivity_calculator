@@ -235,6 +235,8 @@ The observing frequency and bandwidth ranges for the instruments can be checked 
     >>> calculator.list_instruments()
 
 
+.. _section_instrument_priority_order:
+
 Instrument priority order
 -------------------------
 

@@ -1,3 +1,4 @@
+# name and allowed_ranges are required for all instruments
 name: "Alma_wsu"
 allowed_ranges:
   observing_frequency: 
@@ -9,6 +10,7 @@ allowed_ranges:
   bandwidth: 
     ranges: [(13.5e3-32e9)]
     unit: Hz
+# Include all constant parameters required by your instrument module here
 receiver_temperature: 
   values: [28, 30, 40, 41, 53, 72, 120, 242, 365]
   unit: K
