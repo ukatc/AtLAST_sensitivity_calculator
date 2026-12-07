@@ -3,17 +3,17 @@ Adding a New Instrument
 When an instrument needs to be added to the calculator, a couple of files need to be created 
 and modified to be able to integrate the new instrument to the existing calculator process: 
 
-- creation of a YAML file with the name of the instrument
-- creation of a Python module with the name of the instrument
+- a YAML file with the name of the instrument
+- a Python module with the name of the instrument
 - modifications to the configuration file
 
-These changes will be made in the respective sub-directories and files within the 
+These changes will need to be made in the respective sub-directories and files within the
 *atlast_sc/instruments* directory. Details of these steps are provided in the 
 following sub-sections. Once the required files are created and modified, the new instrument
 should be visible on the CLI as well as the local version of the web UI and will be used in 
 calculations when the user input parameters correspond to the instrument's operational ranges.
 It should be noted that once the required files are in place, the developer should make sure to 
-update the documentation to include the new instrument and its details, and to provide an example
+update the documentation and test suite to include the new instrument and its details, and to provide an example
 of how to use it in calculations, as detailed below.
 
 For the following sections, we will take "Example" as the name of the new instrument to be added, 
@@ -54,8 +54,8 @@ There are a couple of key points to note about the format of the YAML file:
 - Any recognised `astropy units <https://docs.astropy.org/en/stable/units/index.html>`__ can be used for the unit entry. 
 - If a parameter does not have a unit, the unit entry can be omitted.
 
-It should be noted that the order of entries in the YAML file is not important, however the format 
-of the entries should be followed as shown above to maintain consistency. For more details on the 
+The order of entries in the YAML file is not important, however the format
+of the entries should be as shown above to maintain consistency. For more details on the
 format and content of the YAML file, the Default instrument YAML file could be taken as a template 
 and the other instrument YAML files could be taken as examples of how these files could be customised.
 
@@ -235,12 +235,12 @@ Once the new instrument is added to the calculator, the documentation should be 
 a page for the new instrument in the ``/docs/source/calculator_info/instruments/`` directory. This should include a description 
 of the instrument, references to literature on the instrument and provide a detailed explanation of 
 the equations used to calculate the system temperature for the new instrument. The documentation should 
-contain its operational ranges, any specific parameters it has for calculations. This will help users understand the capabilities 
+contain its operational ranges and any specific parameters it has for calculations. This will help users understand the capabilities
 of the new instrument and how it can be used in their calculations.
 
 Add a Jupyter notebook example for the new instrument
 ------------------------------------------------------
-To additionally help users understand the capabilities of the new instrument and how it can be used 
+To additionally help users understand the capabilities of the new instrument, verify the calculator results, and how it can be used
 in their calculations, there is a possibility of including a Jupyter notebook in the 
 ``Jupyter_Notebooks/Instrument_Walkthroughs`` directory. Our recommendation is to include information
 on 

@@ -3,18 +3,14 @@ Application overview
 The sensitivity calculator consists of the calculator itself (a Python package) and a web application view of the calculator.
 An overview of each component is provided below.
 
-The overall calculation process begins with the creation of a Calculator object using
-user specified input parameters, where if not specified, the calculator is initialised with default
-user input values. If the calculator is used via the Python command line interface (CLI), any of the user input
-parameters can be changed before calculating the sensitivity/integration time. If the parameters are not changed, 
-the calculations will be done with default values. In the web user interface (UI), the first calculation is done 
-with the default values and any specified user input parameters will be considered within the calculations once 
-the user clicks the "Calculate" button.
+The overall calculation process begins by creating a ``Calculator`` object with default inputs.
+Users can change these inputs before running a calculation. Any unchanged parameters retain their
+default values. In the web user interface (UI), the calculator uses the current input values when
+the user clicks the "Calculate" button. Here, the first calculation is done with the default values and any specified user input parameters will be considered within the calculations once the user clicks the “Calculate” button.  If the calculator is used via the Python command line interface (CLI), any of the user input parameters can be changed before calculating the sensitivity/integration time.
 
 Given the input parameters, the application will choose instrument specific equations for calculating
-sensitivity/integration. The user can override instrument choice manually as described in the user guide
-(see :ref:`Instrument Selection <instrument selection>` section). Currently, only the CLI users are
-able to choose a specific instrument to use in their calculations.
+sensitivity/integration time. The user can override instrument choice manually as described in the user guide
+(see :ref:`Instrument Selection <instrument selection>`).
 
 .. .. TODO::
 
@@ -37,7 +33,7 @@ also provides utility tools for reading input data from a file and writing outpu
 to file.
 
 The following documentation describes the contents of the python package,
-information on using the Python package is provided :doc:`through this link to the user guide <../user_guide/using_the_calculator>`.
+information on using the Python package is provided :doc:`through this link to the user guide <../user_guide/usage>`.
 
 Modules
 ^^^^^^^
@@ -54,7 +50,7 @@ object may be instantiated with user input parameters, telescope and environment
 parameters, and finetune constructor. Alternatively, it can be instantiated with
 the respective default constructors.
 
-This module provides methods exclusively for calculating sensitivity and integration time.
+It provides methods exclusively for calculating sensitivity and integration time.
 It retrieves parameter sets, including user inputs, telescope and environmental
 conditions, and derived parameters through the parameter setup object. This design
 simplifies the process for users by providing a unified interface to access information 
@@ -65,7 +61,7 @@ core
 ++++
 This package contains the core classes that are used throughout the calculator. The core 
 classes include the ``ParameterSetup``, ``Data``, ``Validator``, ``Instrument``, various 
-model, exception, and utility classes. This package serves as the foundation location for the 
+model, exception, and utility classes. It serves as the foundation location for the
 calculator functionality, providing the necessary structure for performing calculations 
 and managing parameters. 
 
@@ -83,7 +79,7 @@ calculations and methods for operations related to identifying applicable instru
 This class also stores a copy of the parameter values used to initialize the calculator, 
 allowing the user to revert to the initial state.
 
-This class also contains methods for choosing applicable instruments based on the user input 
+It also contains methods for choosing applicable instruments based on the user input
 parameters, and for validating the user input parameters against the allowed ranges for each 
 instrument. The calculator will use the first applicable instrument for calculations, and if 
 there are no applicable instruments, it will proceed with the Default instrument. The calculator
@@ -172,19 +168,15 @@ ParameterSetup class acts as the container for the current state of each paramet
 
 Integration Overview
 --------------------
-The overall calculation process is kickstarted with a creation of a Calculator object using the
-Calculator class. Initially, the calculator is created with default values. If the calculator 
-is used via the Python CLI, any of the user input parameters can be changed before calculating 
-the sensitivity/integration time. If they don't, the calculations will be done with default 
-values. In the UI, the first calculation is done with the default values and any specified user
-input parameters will be considered within the calculations once the user clicks the "Calculate" 
-button. 
+The overall calculation process starts by creating a ``Calculator`` object. Calculator objects
+start with default values unless initialised using values from an input file. When using calculator
+objects through the Python command line interface (CLI), users can change inputs before calculating sensitivity or integration
+time. If parameters are not changed, the calculation uses the initial values. In the web UI, the
+calculator uses the current input values when the user clicks the "Calculate" button.
 
-The application will choose an instrument to use specific equations when calculating 
-sensitivity/integration time according to the user input parameters. The user can also change
-the chosen instrument manually. Currently, only the CLI users are able to choose a specific 
-instrument to use in their calculations. For more details about the instrument selection 
-process refer to the :ref:`Instrument Selection <instrument selection>` section.
+The application chooses an instrument for the sensitivity or integration time calculation based on
+the user inputs. Users can also change the chosen instrument manually. See
+:ref:`Instrument Selection <instrument selection>` for details.
 
 Once the instrument has been selected by the appropriate method, the calculator will use any 
 instrument specific equations or parameters -where available- to calculate sensitivity/integration 
