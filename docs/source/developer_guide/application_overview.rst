@@ -17,15 +17,15 @@ sensitivity/integration time. The user can override instrument choice manually a
 The calculator
 --------------
 
-The ``atlast_sc`` Python package contains the code that performs the sensitivity and
-integration time calculations. It additionally configures
-default and allowed values and units for the parameters used by the calculator,
-and performs validation on data provided to the calculator. It
-also provides utility tools for reading input data from a file and writing output
-to file.
+The ``atlast_sc`` Python package provides the sensitivity and integration-time
+calculations. It also manages the parameter configuration used by the calculator,
+including default values, allowed values and units, and validation of user input.
+In addition, the package includes utilities for reading input data from files and
+writing calculation output to files.
 
-The following documentation describes the contents of the python package,
-information on using the Python package is provided :doc:`through this link to the user guide <../user_guide/using_the_calculator>`.
+The sections below describe the package's modules and classes. For instructions
+on using the ``atlast_sc`` Python package in an application or script, see the
+:doc:`Python package user guide <../user_guide/using_the_calculator>`.
 
 Modules
 ^^^^^^^
