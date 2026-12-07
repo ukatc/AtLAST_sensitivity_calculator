@@ -1,24 +1,24 @@
 Adding a New Instrument
 =======================
-The calculator is designed in a modular way that allows for the addition of new instruments. Each instrument has a defined range (or ranges) of observing frequencies and bandwidths. Each instrument needs to return a system temperature. This should be calculated based on user inputs (observing frequency, bandwidth and the number of polarisations being averaged over), telescope and environment parameters (forward efficiency, ambient temperature, sky temperature and transmittance) and parameters defined specifically for the instrument.
+The calculator is designed in a modular way that allows for the addition of new instruments. Each instrument has a defined range (or ranges) of observing frequencies and bandwidths. Each instrument software module needs to return a system temperature to the core sensitivity calculator code. This should be calculated based on user inputs (observing frequency, bandwidth and the number of polarisations being averaged over), telescope and environment parameters (forward efficiency, ambient temperature, sky temperature and transmittance) and parameters defined specifically for the instrument.
 
 When an instrument needs to be added to the calculator, a couple of files need to be created 
-and modified to be able to integrate the new instrument to the existing calculator process: 
+or modified to be able to integrate the new instrument module to the existing calculator process: 
 
-- a YAML file with the name of the instrument
-- a Python module with the name of the instrument
-- modifications to the configuration file
+- a YAML file containing relevant parameters
+- a Python module that performs the system temperature calculation
+- modifications to the configuration file to point to the new files
 
 These changes will need to be made in the respective sub-directories and files within the
 *atlast_sc/instruments* directory. Details of these steps are provided in the 
-following sub-sections. Once the required files are created and modified, the new instrument
+following sub-sections. Once the required files are created or modified, the new instrument
 should be visible on the CLI as well as the local version of the web UI and will be used in 
 calculations when the user input parameters correspond to the instrument's operational ranges.
 It should be noted that once the required files are in place, the developer should make sure to 
 update the documentation and test suite to include the new instrument and its details, and to provide an example
 of how to use it in calculations, as detailed below.
 
-For instrument builders external to the development team, if you would like to add an instrument, test out these changes on a fork first and submit as a pull request.
+For external contributors, if you would like to add an instrument to the AtLAST Sensitivity Calculator, test out your implementation, test suite and documentation on a fork first and submit as a pull request.
 
 For the following sections, we will take "Example" as the name of the new instrument to be added, 
 and we will use this name in the examples provided.
@@ -27,7 +27,7 @@ and we will use this name in the examples provided.
 Creating the instrument YAML file
 ---------------------------------
 Firstly, a YAML file with the name of the instrument should be created in the 
-sub-directory called :ref:`data <atlast-sc-data-module>`. It should include the name of the instrument, the observing frequency and bandwidth ranges over which the instrument is applicable and all of the constant parameters required by the instrument module. These should be included here and read in by the module so that these constants are easy to change for testing variations of the instrument. The YAML file should be written in the 
+sub-directory called :ref:`data <atlast-sc-data-module>`. It should include the name of the instrument, the observing frequency and bandwidth ranges over which the instrument is applicable and all of the constants required by the instrument module that are not already found in packages like Astropy constants. These should be included here and read in by the module so that these constants are easy to change for testing variations of the instrument. The YAML file should be written in the 
 following format: 
 
 .. code-block:: yaml
@@ -62,7 +62,7 @@ There are a few key points to note about the format of the YAML file:
 - If a parameter does not have a unit, the unit entry can be omitted.
 
 The order of entries in the YAML file is not important, however the format
-of the entries should be as shown above to maintain consistency. For more details on the
+of the entries should be as shown above. For more details on the
 format and content of the YAML file, the Default instrument YAML file could be taken as a template 
 and the other instrument YAML files could be taken as examples of how these files could be customised.
 
@@ -70,7 +70,7 @@ Creating the instrument Python module
 -------------------------------------
 Secondly, a Python module should be created in the *classes* sub-directory with the
 new instrument name. Following the example above, the name of the module file should 
-be "Example.py" to be consistent with that of the YAML file and the name of instrument 
+be "Example.py" to be consistent with that of the YAML file and the name of the instrument 
 class within it. The module should include a class with the name of the instrument 
 that inherits from the base ``Instrument`` class. The module should also include any 
 instrument specific parameters and methods that are required for the new instrument.
@@ -227,14 +227,18 @@ could be taken as the base example. Below are different types of instrument cate
 where the individual Python modules could be taken as an example on how a new instrument 
 module in the same category could be customised:
 
-    - Heterodynes *(FINER, SEPIA, CHAI, ALMA WSU, ALMA)*
-    - Continuum/LEKID *(MUSCAT)*
+    - Heterodynes *(FINER, SEPIA, CHAI, ALMA WSU, ALMA, SRT Q band)*
+    - Continuum/LEKID *(MUSCAT, MISTRAL)*
     - IFU/MKID *(TIFUUN)*
 
 Modifying the configuration file to add the new instrument
 -----------------------------------------------------------
-Thirdly, a couple of lines should be modified in :ref:`config.py <atlast-sc-instruments-module>` where they are 
-indicated within the configuration file with comments.
+Thirdly, three lines should be modified in :ref:`config.py <atlast-sc-instruments-module>` where they are 
+indicated within the configuration file with *# TODO* comments:
+
+- a new dictionary should be created
+- the instrument should be added to the available_instruments list
+- the instrument should be added to instrument_order_preference list
 
 In the initialisation method, a dictionary containing pointers to the new instrument's Python module 
 and YAML file name should be added in similar format to the existing instruments. 
@@ -254,13 +258,10 @@ to the ``available_instruments`` list.
         # TODO: Add your custom instrument here.
     ]
 
-When the new instrument is added to the necessary sections mentioned above in the configuration file, 
-it will be available for selection in the calculator.
-
-Additionally, there is a section in the configuration file where the default order of the instruments 
-for the calculations is set. The new instrument should be added to this list in the place that it is
+There is then a section in the configuration file where the default order of the instruments 
+for the calculations is set. The new instrument should be added to this list in the place that is
 preferred by the user. Note that this order will be considered as the default order of the instruments 
-for the calculations unless the user changes this order via the CLI.
+for the calculations unless the user changes this order via the CLI. For more see the :ref:`user guide <section_instrument_priority_order>`
 
 .. code:: python
 
@@ -268,18 +269,8 @@ for the calculations unless the user changes this order via the CLI.
                               "inst4", your custom instrument name]
 
 
-As mentioned above, the user can change the order of the instruments in their code for the calculations 
-using the calculator object. For example, a user might want to focus on using a particular instrument 
-and to ensure that the instrument in question always gets picked for its valid range of frequencies and
-bandwidths.
-
-.. code:: python
-    
-    from atlast_sc.calculator import Calculator
-
-    calculator = Calculator()
-    calculator.instrument_order_preference = [your custom instrument name, "inst1", "inst2", "inst3",
-                                "inst4"]
+When the new instrument is added to the necessary sections mentioned above in the configuration file, 
+it will be available for selection in the calculator.
 
 
 Add the new instrument to the documentation
@@ -294,7 +285,7 @@ of the new instrument and how it can be used in their calculations.
 Add a Jupyter notebook example for the new instrument
 ------------------------------------------------------
 To additionally help users understand the capabilities of the new instrument, verify the calculator results, and how it can be used
-in their calculations, there is a possibility of including a Jupyter notebook in the 
+in their calculations, developers can include a Jupyter notebook in the 
 ``Jupyter_Notebooks/Instrument_Walkthroughs`` directory. Our recommendation is to include information
 on 
 
