@@ -183,22 +183,33 @@ relative instrument YAML files and classes.
 
 Instrument Selection
 --------------------
-Instrument selection in both the python and web interfaces is executed in the background
-when the user inputs observing frequency and bandwidth values in the boxes specified and
-clicks the "Calculate" button, and validates the instrument choice against its operational ranges.
-In the case where the user input parameters correspond to more than one instrument, the 
-calculator will choose the first applicable instrument. If there are no applicable instruments,
-the calculator will proceed with the Default instrument. 
 
-On the CLI, the user can override an instrument selection. Because of the internal validation, user input
-observing frequency and bandwidth should be specified before selecting an instrument or overriding default selections.
-In the case where the user attempts to
-select an instrument before specifying the appropriate observing frequency and bandwidth
-values, the calculator will return a validation error.
+The calculator will consider instrument specific equations if an instrument is applicable to the 
+user input parameters.However, instrument selection is done slightly differently in the Python CLI 
+and the web UI.
 
+In the CLI, the instrument selection is executed when the user inputs observing frequency and/or
+bandwidth values. The calculator will automatically choose an applicable instrument according to 
+the user input parameters. If there are no applicable instruments, the calculator will proceed with 
+the Default instrument. If the user has specified an instrument preference order, the calculator 
+will use the first applicable instrument in the list. If the user wants to override the instrument 
+selection, they can do so by following the :ref:`instrument selection instructions <section_instrument_selection>` 
+in the User Guide. The calculator will update the chosen instrument according to user specification 
+after validating the instrument operational ranges against the user input parameters. 
+
+However, it should be noted that observing frequency and bandwidth should be specified before selecting 
+an instrument due to the nature of instrument selection validation process. In the case where the user 
+attempts to select an instrument before specifying the appropriate observing frequency and bandwidth 
+values, the calculator will return a validation error and the instrument selection will not be updated.
 The applicable observing frequency and bandwidth ranges for each instrument along with some
 other information about the instruments can be accessed by listing the instruments on the CLI via
 ``calculator.list_instruments``.
+
+In the web UI, the instrument specific equations are only considered if the instrument is selected on the 
+right side of the interface. The calculation will only be performed when the user input parameters correspond
+to the selected instrument. Different to the CLI, the calculator in the web UI does not automatically choose an
+applicable instrument. 
+
 
 .. _add new instrument:
 
