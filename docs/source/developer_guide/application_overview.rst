@@ -3,28 +3,16 @@ Application overview
 The sensitivity calculator consists of the calculator itself (a Python package) and a web application view of the calculator.
 An overview of each component is provided below.
 
-The overall calculation process begins with the creation of a Calculator object using
-user specified input parameters, where if not specified, the calculator is initialised with default
-user input values. If the calculator is used via the Python command line interface (CLI), any of the user input
-parameters can be changed before calculating the sensitivity/integration time. If the parameters are not changed, 
-the calculations will be done with default values. In the web user interface (UI), the first calculation is done 
-with the default values and any specified user input parameters will be considered within the calculations once 
-the user clicks the "Calculate" button.
+The overall calculation process begins with the creation of a Calculator object which is initialised with a set of
+default inputs. The user can then modify these inputs at will and run a calculation. Any unchanged parameters will 
+continue to use their default values. If the calculator is used via the Python command line interface (CLI), any of 
+the user input parameters can be changed before calculating the sensitivity/integration time. In the web user 
+interface (UI), the first calculation is done  with the default values and any specified user input parameters will 
+be considered within the calculations once the user clicks the "Calculate" button.
 
 Given the input parameters, the application will choose instrument specific equations for calculating
-sensitivity/integration. The user can override instrument choice manually as described in the user guide
-(see :ref:`Instrument Selection <instrument selection>` section). Currently, only the CLI users are
-able to choose a specific instrument to use in their calculations.
-
-.. .. TODO::
-
-..     **ILGIN TO FOLLOW-UP**
-
-..     Based on the comments about removing the free-floating Python files (ASC-127), I assume this section will need
-..     a lot of revision?
-
-..     Could this also be moved to become part of the :doc:`Repository Overview <repository_overview>`, since the first
-..     section of the repository overview is the ``atlast_sc`` section?
+sensitivity/integration time. The user can override instrument choice manually as described in the user guide
+(see :ref:`Instrument Selection <instrument selection>` section).
 
 The calculator
 --------------
