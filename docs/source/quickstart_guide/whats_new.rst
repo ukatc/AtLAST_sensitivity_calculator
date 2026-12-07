@@ -26,6 +26,7 @@ where
 * :math:`\mathfrak{t}` is the atmospheric transmittance, defined as :math:`\mathfrak{t} = \textrm{exp}^{(-\tau_{atm})}`
 * :math:`n_\mathrm{pol}` is the number of polarisations being averaged over
 * :math:`\Delta\nu` is the bandwidth
+* The factor of 2 in front of :math:`n_\mathrm{pol}` is due to NEP being defined for 0.5s integrations whereas SEFD is defined for 1s integrations.
 
 This system temperature can be used directly to calculate the system equivalent flux density (SEFD), as for heterodyne instruments. The same equation can then be used to calculate integration times and sensitivities for all the instrument types proposed for the observatory.
 

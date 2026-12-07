@@ -1,5 +1,7 @@
 Adding a New Instrument
 =======================
+The calculator is designed in a modular way that allows for the addition of new instruments. Each instrument has a defined range (or ranges) of observing frequencies and bandwidths. Each instrument needs to return a system temperature. This should be calculated based on user inputs (observing frequency, bandwidth and the number of polarisations being averaged over), telescope and environment parameters (forward efficiency, ambient temperature, sky temperature and transmittance) and parameters defined specifically for the instrument.
+
 When an instrument needs to be added to the calculator, a couple of files need to be created 
 and modified to be able to integrate the new instrument to the existing calculator process: 
 
@@ -15,6 +17,8 @@ calculations when the user input parameters correspond to the instrument's opera
 It should be noted that once the required files are in place, the developer should make sure to 
 update the documentation and test suite to include the new instrument and its details, and to provide an example
 of how to use it in calculations, as detailed below.
+
+For instrument builders external to the development team, if you would like to add an instrument, test out these changes on a fork first and submit as a pull request.
 
 For the following sections, we will take "Example" as the name of the new instrument to be added, 
 and we will use this name in the examples provided.
@@ -47,8 +51,11 @@ following format:
         values: [30.0,40.0]
         unit: unit of custom parameter
 
-There are a couple of key points to note about the format of the YAML file:
+There are a few key points to note about the format of the YAML file:
 
+- Multiple frequency ranges can be defined, e.g. to define multiple bands.
+- Although continuum cameras typically have a fixed observing frequency and bandwidth, it is necessary to define a range around these values for the AtLAST calculator.
+- For spectrometers we recommend setting the bandwidth range from the highest spectral resolution to the maximum integrated bandwidth.
 - All ranges for a given parameter must be expressed in the same unit. (i.e. unit cannot be GHz 
   for the first observing frequency range, Hz for the second, etc.)
 - Any recognised `astropy units <https://docs.astropy.org/en/stable/units/index.html>`__ can be used for the unit entry. 
@@ -116,7 +123,7 @@ Following code block is a simple example on what the module could look like.
 The ``__init__`` method of the instrument class has a constructor parameter called ``data`` 
 which contains the parameters set in the instrument YAML file. The user should not change 
 the name of this parameter as it is required for the initialisation of the instrument class. 
-The user can set any of the parameters from the YAML file as properties or variables in the
+The user should set the parameters from the YAML file as properties or variables in the
 instrument class as shown in the example above for the parameter called ``custom_parameter``
 and ``another_custom_parameter``.
 
@@ -130,9 +137,7 @@ The parameters set in the instrument YAML file can be accessed in the instrument
 via the ``data`` argument in the initialisation method. There is no reason that the developer
 needs to set each instrument parameter as a Python property. However, as mentioned in the 
 previous paragraph, doing so allows more complexity to be added to the parameter if required.
-The parameters in the YAML file can be used in any way within the instrument module. They 
-can be used in methods to perform calculations, or they can be updated and used in calculations, 
-etc.
+The parameters in the YAML file can be used in any way within the instrument module. 
 
 Each instrument Python module must include a method with the name ``calculate_system_temperature`` 
 that performs the calculation of system temperature for the instrument. The input parameters for 
@@ -168,6 +173,54 @@ This is important as the calculator will use this variable for the sensitivity c
 As mentioned earlier, if the new instrument requires a different calculation for system temperature, 
 the developer can modify the method accordingly, but the calculated value should still be assigned the to ``T_sys``.
 The ``T_sys`` variable should be an *astropy* quantity with units of Kelvin (or its equivalent in other units).
+
+For KID instruments, we have found that the system temperature can be defined based on the Noise Equivalent Power as (where the efficiencies may need to be adapted depending on the instrument):
+
+.. math::
+    T_\mathrm{sys} = \frac{\mathrm{NEP}}{k\,\eta_\mathrm{chip}\,\eta_\mathrm{co}\,\eta_\mathrm{eff}\,t_\mathrm{r}\,\sqrt{2n_\mathrm{pol}\,\Delta\nu} } \label{etsysmkid}
+
+where
+
+* :math:`\eta_\mathrm{eff}` is the forward efficiency
+* :math:`\eta_\mathrm{chip}` is the pixel efficiency
+* :math:`\eta_\mathrm{co}` is the cold optics optical efficiency due to the Lyot stop illumination
+* :math:`\mathfrak{t}` is the atmospheric transmittance, defined as :math:`\mathfrak{t} = \textrm{exp}^{(-\tau_{atm})}`
+* :math:`n_\mathrm{pol}` is the number of polarisations being averaged over
+* :math:`\Delta\nu` is the bandwidth
+* The factor of 2 in front of :math:`n_\mathrm{pol}` is due to NEP being defined for 0.5s integrations whereas SEFD is defined for 1s integrations.
+
+For instance, in the TIFUUN module, the system temperature is then defined as:
+
+.. code-block:: python
+
+    def calculate_system_temperature(self, obs_freq, bandwidth, eta_eff, 
+                                     T_amb, T_sky, transmittance, n_pol):
+        """
+        Returns system temperature, following calculation in [doc]
+
+        :return: system temperature in Kelvin
+        :rtype: astropy.units.Quantity
+        """
+        # calculate power spectral density
+        psdkid = constants.k_B * (self.eta_chip * (1 - self.eta_co) * noise_temperature(self.T_co, obs_freq) +
+                self.eta_chip * self.eta_co * (1 - eta_eff) * noise_temperature(T_amb, obs_freq) +
+                self.eta_chip * self.eta_co * eta_eff * T_sky
+                )
+
+        # calculate power absorbed by instrument
+        pkid = (psdkid * n_pol * bandwidth) # assuming small bandwidth
+
+        # calculate noise equivalent power
+        nep = (sqrt(2 * pkid * constants.h * obs_freq +
+                    2 * pkid**2 / (n_pol * bandwidth) +
+                    4 * self.delta_g * pkid / self.eta_pb))
+
+        system_temp = (nep / (constants.k_B * eta_eff * transmittance * \
+               self.eta_chip * self.eta_co * \
+               sqrt(2 * n_pol * bandwidth))).to(u.K)
+        
+        self.T_sys = system_temp
+        return system_temp
 
 For more detail on how to construct the module, the Default instrument Python module
 could be taken as the base example. Below are different types of instrument categories
@@ -252,3 +305,21 @@ on
 * in-depth exploration of the sensitivity calculation for this instrument including the noise contributions from the instrument, the telescope and the environment.
 
 Please see the other walkthroughs in that directory for examples.
+
+Summary
+-------
+To recap, adding a new instrument requires the following files:
+
+* a YAML file with the instrument name, allowed ranges and any constants required by the system temperature calculation
+    ``/atlast_sc/instruments/data/Example.yaml``
+* a python module with the functions necessary to calculate the system temperature
+    ``/atlast_sc/instruments/classes/Example.py``
+* a modified config.py file that includes the new instrument
+    ``/atlast_sc/instruments/config.py``
+
+We also recommend creating:
+
+* a documentation file to describe the new instrument and explain the system temperature calculation for it
+    ``/docs/source/calculator_info/instruments/example_tsys.rst``
+* a Jupyter notebook that provides a demonstration of the new instrument
+    ``/Jupyter_Notebooks/Instrument_Walkthroughs/Example_instrument_walkthrough.ipynb``
