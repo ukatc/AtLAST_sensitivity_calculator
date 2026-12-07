@@ -1,49 +1,48 @@
 Instrument Overview
 ===================
 
-At the current stage of development, we are a long way from knowing any precise details of the instrument suite available on AtLAST. Nevertheless, we expect to see a variety of spectrometers, IFUs and continuum cameras. As our default instrument, we use a generic coherent receiver with a noise equivalent temperature of :math:`5h\nu/k`.
+At the current stage of development, we are a long way from knowing any precise details of the instrument suite available on AtLAST. Nevertheless, we expect to see a variety of spectrometers, IFUs and continuum cameras.
 
-To go beyond this, in order to approximate the future instrumentation available on AtLAST, we have worked with instrument teams that are designing the latest instruments for single-dish sub-mm and mm telescopes. This is in no way to suggest that these particular instruments will be available on AtLAST, but by representing these in our calculator, we aim to provide examples of what could achieved by using the most cutting-edge instruments on a telescope with a 50m primary mirror. The first instruments implemented are shown in the following table, although further instruments will be added and the full list of currently implemented instruments can be seen at the bottom of the page.
-
-.. csv-table::
-    :header: "Name", "Telescope", "Project page"
-    :widths: 6,6,30
-
-    :doc:`ALMA / ALMA WSU <instruments/alma_tsys>`, ALMA, https://almascience.eso.org/
-    :doc:`CHAI <instruments/chai_tsys>`, CCAT, https://www.ccatobservatory.org/chai/
-    :doc:`FINER <instruments/finer_tsys>`, LMT, https://finerreceiver.github.io/
-    :doc:`MUSCAT <instruments/muscat_tsys>`, LMT, https://muscat-docs.astro.cf.ac.uk/
-    :doc:`SEPIA <instruments/sepia_tsys>`, APEX, https://www.apex-telescope.org/ns/observing/the-telescope/instruments/sepia/sepia345/
-    :doc:`TIFUUN <instruments/tifuun_tsys>`, ASTE,
+To go beyond these basic principles and approximate the future AtLAST instrument suite, we have worked with teams designing instruments for single-dish sub-mm and mm telescopes to understand their details and noise properties. This is in no way to suggest that these particular instruments will be available on AtLAST, but by representing these instrument types in our calculator, we aim to provide examples of what could be achieved by using the most cutting-edge instruments on a telescope with a 50m primary mirror.
 
 Observing frequency and channel bandwidth ranges
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Each instrument has a specified range of frequencies, :math:`\nu`, and bandwidths, :math:`\Delta\nu`, (note by bandwidth here we mean either the continuum bandwidth or the desired spectral resolution) as shown in the table and plot below. The calculator will select the appropriate instrument based on the user input frequency and bandwidth, with the default heterodyne being selected for any regions of parameter space not covered by the following instruments. For cases where two or more instruments overlap in parameter space, an arbitrary instrument will be selected. This can then be changed by the user as described in the :ref:`user guide <section_instrument_selection>`.
+Each instrument has a specified range of observing frequencies, :math:`\nu`, and bandwidths, :math:`\Delta\nu`, (note by bandwidth here we mean either the continuum bandwidth or the desired single-channel spectral resolution) as shown in the table and plot below. The calculator will select the appropriate instrument based on the user input frequency and bandwidth, with the default coherent receiver being selected for any regions of parameter space not covered by the following instruments. For cases where two or more instruments overlap in parameter space, an arbitrary instrument will be selected. This can then be changed by the user as described in the :ref:`user guide <section_instrument_selection>`.
 
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| Name   | Min :math:`\nu` (GHz) | Max :math:`\nu` (GHz) | Min :math:`\Delta\nu`      | Max :math:`\Delta\nu`      |
-+========+=======================+=======================+============================+============================+
-| High resolution spectrometers                                                                                    |
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| FINER  |                   120 |                   210 |                     88 kHz |                  10.24 GHz | 
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| FINER  |                   210 |                   360 |                     88 kHz |                  10.24 GHz | 
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| SEPIA  |                   272 |                   376 |                   62.5 kHz |                     64 GHz | 
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| CHAI   |                   460 |                   500 |                     61 kHz |                      4 GHz | 
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| CHAI   |                   780 |                   820 |                     61 kHz |                      4 GHz | 
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| Wide band spectrometers                                                                                          |
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| TIFUUN |                    90 |                   360 |                    180 MHz |                     10 GHz | 
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| Continuum cameras                                                                                                |
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
-| MUSCAT |                   250 |                   300 |                     10 GHz |                     80 GHz | 
-+--------+-----------------------+-----------------------+----------------------------+----------------------------+
++------------------------------------------------+-----------+---------------------------------+-----------------------------------------------+---------------------------------------------------------------------------------------------------+
+| Name                                           | Telescope | Observing Frequency (GHz)       | Bandwidth                                     | Project Page                                                                                      |
+|                                                |           +----------------+----------------+-----------------------+-----------------------+                                                                                                   |
+|                                                |           | Min            | Max            | Min                   | Max                   |                                                                                                   |
++================================================+===========+================+================+=======================+=======================+===================================================================================================+
+| Wide band spectrometers                                                                                                                                                                                                                          |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`TIFUUN <instruments/tifuun_tsys>`        | ASTE      | 90             | 360            | 180 MHz               | 10 GHz                | `TIFUUN <https://zenodo.org/records/12202439>`__                                                  |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| High resolution spectrometers                                                                                                                                                                                                                    |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`SRTQband <instruments/SRTQband_tsys>`    | SRT       | 33             | 50             | 28.8 kHz              | 1.5 GHz               | `SRT QBand <https://sites.google.com/a/inaf.it/pon-srt/home/o-r-2>`__                             |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`SEPIA <instruments/sepia_tsys>`          | APEX      | 272            | 376            | 62.5 kHz              | 64 GHz                | `SEPIA <https://www.apex-telescope.org/ns/observing/the-telescope/instruments/sepia/sepia345/>`__ |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`FINER <instruments/finer_tsys>`          | LMT       | 120            | 210            | 88 kHz                | 10.24 GHz             | `FINER <https://finerreceiver.github.io/>`__                                                      |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`FINER <instruments/finer_tsys>`          | LMT       | 210            | 360            | 88 kHz                | 10.24 GHz             | `FINER <https://finerreceiver.github.io/>`__                                                      |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`CHAI <instruments/chai_tsys>`            | CCAT      | 460            | 500            | 61 kHz                | 4 GHz                 | `CHAI <https://www.ccatobservatory.org/chai/>`__                                                  |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`CHAI <instruments/chai_tsys>`            | CCAT      | 780            | 820            | 61 kHz                | 4 GHz                 | `CHAI <https://www.ccatobservatory.org/chai/>`__                                                  |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| Continuum cameras                                                                                                                                                                                                                                |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`MISTRAL <instruments/mistral_tsys>`      | SRT       | 77             | 103            | 1 GHz                 | 40 GHz                | —                                                                                                 |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`MUSCAT <instruments/muscat_tsys>`        | LMT       | 255            | 300            | 10 GHz                | 80 GHz                | `MUSCAT <https://muscat-docs.astro.cf.ac.uk/>`__                                                  |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| ALMA Receivers                                                                                                                                                                                                                                   |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
+| :doc:`ALMA / ALMA WSU <instruments/alma_tsys>` | ALMA      | 35             | 950            | 13.5 kHz              | 32 GHz                | `ALMA Science Portal <https://almascience.eso.org/>`__                                            |
++------------------------------------------------+-----------+----------------+----------------+-----------------------+-----------------------+---------------------------------------------------------------------------------------------------+
 
 Information for the ALMA and ALMA WSU receivers is shown in a separate table on their :doc:`page <instruments/alma_tsys>`.
 
@@ -71,4 +70,3 @@ The system temperature is calculated based on the user input parameters as well 
     :glob:
 
     instruments/*_tsys
-    

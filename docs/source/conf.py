@@ -60,6 +60,18 @@ todo_include_todos = True
 #latex_toplevel_sectioning = "section"
 #latex_tocdepth = 4
 
+latex_elements = {
+    'preamble': r'''
+\makeatletter
+% Ensure multi-row header cells inherit the table header background color instead of defaulting to white
+\def\spx@table@hackCT@nocolor{\ifnum\currentgrouptype=6\relax
+    \let\CT@setup\spx@CT@setup@inmergedcell
+    \else\aftergroup\spx@table@hackCT@nocolor\fi
+}
+\makeatother
+''',
+}
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 

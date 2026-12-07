@@ -33,7 +33,7 @@ For the above to work, there must be a space between ``<value>`` and ``<unit>`` 
 YAML files
 ^^^^^^^^^^
 
-YAML files should have the extension ``yaml``, ``yml``, ``YAML``, or ``YML``.
+YAML files should have the extension ``.yaml``, ``.yml``, ``.YAML``, or ``.YML``.
 
 An example YAML file might contain the following:
 
@@ -49,7 +49,7 @@ This formatting is very similar to the formatting of a python dictionary, but fo
 
 JSON files
 ^^^^^^^^^^
-JSON files should have the extension ``json`` or ``JSON``.
+JSON files should have the extension ``.json`` or ``.JSON``.
 
 An example JSON file might contain the following:
 

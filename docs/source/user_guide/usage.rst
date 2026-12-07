@@ -1,7 +1,7 @@
 Running the Calculator Within Python
 ====================================
 
-The Sensitivity Calculator may be used as a standalone package in your
+The Sensitivity Calculator can be used as a standalone package in your
 Python code. See the
 :doc:`Installation Guide <python_package_installation>` for information on installing the sensitivity
 calculator and creating a conda environment with the required python packages.
@@ -43,10 +43,10 @@ used consistently throughout.
 
 The Sensitivity Calculator is pre-configured with default values for all
 user input parameters. See :doc:`here <../calculator_info/user_input>` for
-information on the calculation input parameters and their default values.
+information on the calculation input parameters and their default values. You can also initialize the calculator with your own
+input values. This is described in the section :ref:`input data`.
 
-You may also initialize the calculator with your own
-input values. This is described in the section :ref:`input data`. To see what values have already
+To see what values have already
 been set, you can use:
 
 .. code-block:: python
@@ -62,7 +62,7 @@ For example, to set the bandwidth after initialising the calculator:
 
     calculator.user_input.bandwidth = 150*u.MHz
 
-For spectral line observations, it is also possible to input the bandwidth in terms of m/s or km/s, however note that the bandwidth will always be stored as a frequency.
+For narrow bandwidths, such as a channel width in a spectral line observation, specifying the width in km/s is often more useful. The calculator accepts bandwidths in velocity units and performs its calculations in frequency space.
 
 All input parameters are validated by the calculator. You will see
 an error if the values you provide are invalid (e.g., are out of a specified
@@ -100,8 +100,8 @@ Checking the parameters stored by the calculator
 ------------------------------------------------
 
 The calculator stores the user input parameters, telescope and environment setup parameters, and
-any further derived parameters calculated from other inputs. You can output the current
-parameters to the console as follows. (Note that these are not necessarily those used in the most recent calculation and that the derived parameters are recalculated each time the user inputs are changed.)
+any derived or calculated parameters. You can output the current
+parameters to the console as follows.
 
 .. code-block:: bash
 
@@ -136,6 +136,8 @@ parameters to the console as follows. (Note that these are not necessarily those
     eta_s: 0.99
     sefd: 4.88003172682879e-24 J / m2
     transmittance: 0.8008347287626261
+
+The current parameters may differ from those used in the most recent calculation. The calculator recalculates derived parameters each time the user inputs change, even though it does not automatically update previous calculations.
 
 The user input and derived parameters can be output to a file as described in the :ref:`writing parameters to a file<section_writing_data>` section.
 
@@ -187,7 +189,7 @@ Next, create a new Calculator object, passing the ``input_data`` dictionary.
     calculator = Calculator(input_data)
 
 All values must be numeric (integer or float), and units (when required) must be presented as `astropy units <https://docs.astropy.org/en/stable/units/index.html>`__.
-The Calculator will throw an error if any of the input parameter names are incorrect. If any of the
+The Calculator will generate an error if any of the input parameter names are incorrect. If any of the
 parameters have not been manually set via the input data dictionary, the calculator will use the
 appropriate default values and units.
 
