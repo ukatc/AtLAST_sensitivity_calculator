@@ -290,7 +290,3 @@ application package version):
   instruments support the submitted observing frequency and bandwidth.
 * ``GET /<api_version>/get-instrument/ranges?instrument_name=...`` returns an
   instrument's observing-frequency and bandwidth ranges.
-
-FastAPI generates an OpenAPI schema for the REST API. Interactive documentation is
-available at ``<app_url>/docs`` (Swagger UI) and ``<app_url>/redoc`` (Redoc), where
-``<app_url>`` is the application's root URL, such as ``http://localhost:8000``.
