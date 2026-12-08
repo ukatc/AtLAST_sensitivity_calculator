@@ -171,7 +171,12 @@ class Data:
     # design requirements
     surface_rms = DataType(
         default_value=25,
-        default_unit=str(u.micron)
+        default_unit=str(u.micron),
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=float("inf"),
+        upper_value_is_ceil=True,
+        units=[str(u.micron)]
     )
 
     # radius of the primary mirror
@@ -186,32 +191,57 @@ class Data:
     # Average ambient Temperature
     t_amb = DataType(
         default_value=270,
-        default_unit=str(u.K)
+        default_unit=str(u.K),
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=float("inf"),
+        upper_value_is_ceil=True,
+        units=[str(u.K)]
     )
 
     # Forward Efficiency - 0.95 based on ALMA Memo 602(https://library.nrao.edu/public/memos/alma/main/memo602.pdf), page 8
     eta_eff = DataType(
-        default_value=0.95
+        default_value=0.95,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Illumination Efficiency
     eta_ill = DataType(
-        default_value=0.8
+        default_value=0.8,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Spillover Efficiency
     eta_spill = DataType(
-        default_value=0.95
+        default_value=0.95,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Lowered efficiency due to blocking
     eta_block = DataType(
-        default_value=0.94
+        default_value=0.94,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Polarisation Efficiency
     eta_pol = DataType(
-        default_value=0.995
+        default_value=0.995,
+        lower_value=0,
+        lower_value_is_floor=True,
+        upper_value=1,
+        upper_value_is_ceil=False
     )
 
     # Temperature of the CMB
