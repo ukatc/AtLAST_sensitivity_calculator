@@ -189,7 +189,7 @@ Next, create a new Calculator object, passing the ``input_data`` dictionary.
     calculator = Calculator(input_data)
 
 All values must be numeric (integer or float), and units (when required) must be presented as `astropy units <https://docs.astropy.org/en/stable/units/index.html>`__.
-The Calculator will generate an error if any of the input parameter names are incorrect, values are given outside the ranges specified in the :doc:`user input section <../calculator_info/user_input>` or incorrect units are given. If any of the
+The Calculator will generate an error if any of the input parameter names are incorrect, values are given outside the ranges specified in the :doc:`user input section <../calculator_info/calculation_inputs>` or incorrect units are given. If any of the
 parameters have not been manually set via the input data dictionary, the calculator will use the
 appropriate default values and units.
 
