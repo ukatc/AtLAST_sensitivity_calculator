@@ -42,7 +42,7 @@ used consistently throughout.
 
 
 The Sensitivity Calculator is pre-configured with default values for all
-user input parameters. See the :doc:`user input section <../calculator_info/user_input>` for
+user input parameters. See :doc:`here <../calculator_info/calculation_inputs>` for
 information on the calculation input parameters and their default values. You can also initialize the calculator with your own
 input values. This is described in the section :ref:`input data`.
 
