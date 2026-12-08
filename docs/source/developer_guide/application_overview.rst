@@ -203,18 +203,17 @@ Exceptions
 
 Integration Overview
 --------------------
-The overall calculation process is kickstarted with a creation of a Calculator object using the
-Calculator class. Initially, the calculator is created with default values. If the calculator 
-is used via the Python CLI, any of the user input parameters can be changed before calculating 
-the sensitivity/integration time. If they don't, the calculations will be done with default 
-values. In the UI, the first calculation is done with the default values and any specified user
-input parameters will be considered within the calculations once the user clicks the "Calculate" 
-button. 
+The overall calculation process is starts with a creation of a Calculator object using the
+Calculator class. Initially, the calculator object is created with default values (unless
+initialised with custom values). If the calculator is used via the Python CLI, any of the user 
+input parameters can be changed before calculating the sensitivity/integration time. If 
+parameters are not changed, the calculations will be done with default values. In the web UI, 
+the first calculation is done with the default values and any specified user input parameters 
+will be considered within the calculations once the user clicks the "Calculate" button. 
 
-The application will choose an instrument to use specific equations when calculating 
+The application will choose an instrument to use for calculating 
 sensitivity/integration time according to the user input parameters. The user can also change
-the chosen instrument manually. Currently, only the CLI users are able to choose a specific 
-instrument to use in their calculations. For more details about the instrument selection 
+the chosen instrument manually. For more details about the instrument selection 
 process refer to the :ref:`Instrument Selection <instrument selection>` section.
 
 Once the instrument has been selected by the appropriate method, the calculator will use any 
