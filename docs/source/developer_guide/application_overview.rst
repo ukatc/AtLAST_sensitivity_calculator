@@ -97,7 +97,7 @@ calculations, computes the derived parameter values, and provides methods for
 identifying applicable instruments. This class also stores a copy of the parameter 
 values used to initialize the calculator, allowing the user to revert to the initial state.
 
-This class contains methods for choosing applicable instruments based on the user input 
+It contains methods for choosing applicable instruments based on the user input 
 parameters, and for validating the user input parameters against the allowed ranges for each 
 instrument. The calculator accesses the instrument classes and their methods 
 through this class. 
@@ -143,14 +143,63 @@ and are not intended as part of its supported public API.”
 
 Class Structure
 ^^^^^^^^^^^^^^^
-General class structure can be visualised with the UML diagrams below.
+General class structure can be visualised with the UML diagrams according to the legend
+diagram below.
 
-The below diagram shows how each of the parameter classes depend on each other and how the 
-ParameterSetup class acts as the container for the current state of each parameter class.
-
-.. image:: imgs/parameter_classes.png
-    :alt: Diagram of parameter classes that make up the calculation process
+.. image:: imgs/classes/legend-for-diagrams.png
+    :alt: Visualisation of legends for UML diagrams
     :align: center
+    :width: 20%
+
+The diagrams show how each of the classes are setup and how they depend on each other.
+
+Calculation Service
++++++++++++++++++++
+.. image:: imgs/classes/calculation-service.png
+    :alt: Diagram of classes that make up the calculation service
+    :align: center
+    :width: 80%
+
+Parameters
+++++++++++
+.. image:: imgs/classes/parameters.png
+    :alt: Diagram of parameter classes that are used as input during calculation process
+    :align: center
+    :width: 40%
+
+Derived Groups
+++++++++++++++
+.. image:: imgs/classes/derived-groups.png
+    :alt: Diagram of derived classes that are used during calculation process
+    :align: center
+    :width: 50%
+
+Utils
++++++
+.. image:: imgs/classes/utils.png
+    :alt: Diagram of utility classes
+    :align: center
+    :width: 70%
+
+Models
+++++++
+.. image:: imgs/classes/models.png
+    :alt: Diagram of model classes
+    :align: center
+
+Data
+++++
+.. image:: imgs/classes/data.png
+    :alt: Diagram of data classes
+    :align: center
+    :width: 90%
+
+Exceptions
+++++++++++
+.. image:: imgs/classes/exceptions.png
+    :alt: Diagram of exception classes
+    :align: center
+    :width: 70%
 
 Integration Overview
 --------------------
