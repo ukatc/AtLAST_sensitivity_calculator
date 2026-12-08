@@ -232,13 +232,13 @@ Once the new instrument is added to the calculator, the documentation should be 
 a page for the new instrument in the ``/docs/source/calculator_info/instruments`` directory. This should include a description 
 of the instrument, references to literature on the instrument and provide a detailed explanation of 
 the equations used to calculate the system temperature for the new instrument. The documentation should 
-contain its operational ranges, any specific parameters it has for calculations. This will help users understand the capabilities 
+contain its operational ranges and any specific parameters it has for calculations. This will help users understand the capabilities 
 of the new instrument and how it can be used in their calculations.
 
 Add a Jupyter notebook example for the new instrument
 ------------------------------------------------------
-To additionally help users understand the capabilities of the new instrument and how it can be used 
-in their calculations, there is a possibility of including a Jupyter notebook in the 
+To additionally help users understand the capabilities of the new instrument, verify the calculator results,
+and how it can be used in their calculations, there is a possibility of including a Jupyter notebook in the 
 ``Jupyter_Notebooks/Instrument_Walkthroughs`` directory. Our recommendation is to include information
 on 
 
