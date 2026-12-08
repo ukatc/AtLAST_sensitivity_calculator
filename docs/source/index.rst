@@ -47,7 +47,7 @@ This chapter provides information on :doc:`installing the calculator <user_guide
 
 User Guide
 ----------
-This chapter describes how to use the calculator as a Python package in :doc:`using the Calculator <user_guide/usage>`. :doc:`Input and output files <user_guide/input_and_output_files>` provides information on how files can be used to input data into the calculator, the format they need to be in and how to export the results as a file. The calculator can also be run as a web client. Instructions for setting this up locally are given in :doc:`running the web client <user_guide/running_the_web_client>`.
+This chapter describes how to use the calculator as a Python package in :doc:`running the calculator within Python <user_guide/usage>`. :doc:`Input and output files <user_guide/input_and_output_files>` provides information on how files can be used to input data into the calculator, the format they need to be in and how to export the results as a file. The calculator can also be run as a web client. Instructions for setting this up locally are given in :doc:`running the web client <user_guide/running_the_web_client>`.
 
 
 .. toctree::

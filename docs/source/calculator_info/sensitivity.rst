@@ -47,7 +47,7 @@ where
 * :math:`\mathfrak{t}` is the atmospheric transmittance, defined as :math:`\mathfrak{t} = \textrm{exp}^{(-\tau_{atm})}`
 * :math:`T_{rx}` is the receiver temperature
 * :math:`T_{sky}` is the sky temperature
-* :math:`T_{amb}` is the ambient temperature
+* :math:`T_{amb}` is the ambient temperature (taken to be 270K)
 
 Here, :math:`O(\nu, T)` converts a physical temperature to a Rayleigh-Jeans brightness temperature
 

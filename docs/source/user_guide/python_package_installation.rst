@@ -54,28 +54,31 @@ The above installs the minimal set of packages required for the calculator to pe
 
 The equivalent ``pip install`` command would work equally well in the conda environment.
 
-*Known Issues:*
+.. attention::
+    *Known Issues:*
 
-.. code-block:: bash 
+    When using the above command, if you encounter the error below, this means *conda-forge* is not set-up as one of your channels.
+    
+    .. code-block:: bash 
 
-   Channels:
-    - defaults
-   Platform: [...]
-   Collecting package metadata (repodata.json): done
-   Solving environment: failed
-   
-   PackagesNotFoundError: The following packages are not available from current channels:
-   
-     - [package_name/s]
-   
-   Current channels:
-   
-     - https://repo.anaconda.com/pkgs/main
-     - https://repo.anaconda.com/pkgs/r
+        Channels:
+            - defaults
+        Platform: [...]
+        Collecting package metadata (repodata.json): done
+        Solving environment: failed
+        
+        PackagesNotFoundError: The following packages are not available from current channels:
+        
+            - [package_name/s]
+        
+        Current channels:
+        
+            - https://repo.anaconda.com/pkgs/main
+            - https://repo.anaconda.com/pkgs/r
 
 
-If you encounter the error above when using the above command then this means *conda-forge* is not set-up as one of your channels and you need to explicitly mention it:
+    You then need to explicitly mention *conda-forge*, which can be done as follows.
 
-.. code-block:: bash
+    .. code-block:: bash
 
-    conda install -c conda-forge matplotlib jupyter reproject astroquery
+        conda install -c conda-forge matplotlib jupyter reproject astroquery

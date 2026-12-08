@@ -6,7 +6,7 @@ Python code. See the
 :doc:`Installation Guide <python_package_installation>` for information on installing the sensitivity
 calculator and creating a conda environment with the required python packages.
 
-After the package has been successfully installed and verified, the following workflow describes how to setup and perform
+After the package has been successfully installed, the following workflow describes how to setup and perform
 sensitivity or integration time calculations given weather, telescope and instrumentation settings and either a required sensitivity (to calculate
 on source integration time) or an integration time (to calculate sensitivity).
 
@@ -42,7 +42,7 @@ used consistently throughout.
 
 
 The Sensitivity Calculator is pre-configured with default values for all
-user input parameters. See :doc:`here <../calculator_info/user_input>` for
+user input parameters. See the :doc:`user input section <../calculator_info/user_input>` for
 information on the calculation input parameters and their default values. You can also initialize the calculator with your own
 input values. This is described in the section :ref:`input data`.
 
@@ -189,7 +189,7 @@ Next, create a new Calculator object, passing the ``input_data`` dictionary.
     calculator = Calculator(input_data)
 
 All values must be numeric (integer or float), and units (when required) must be presented as `astropy units <https://docs.astropy.org/en/stable/units/index.html>`__.
-The Calculator will generate an error if any of the input parameter names are incorrect. If any of the
+The Calculator will generate an error if any of the input parameter names are incorrect, values are given outside the ranges specified in the :doc:`user input section <../calculator_info/user_input>` or incorrect units are given. If any of the
 parameters have not been manually set via the input data dictionary, the calculator will use the
 appropriate default values and units.
 
@@ -264,19 +264,19 @@ functions:
 
 .. code-block:: python
 
-    >>> temp = calculator.convert_flux_density_to_brightness_temperature(50 * u.Jy)
+    >>> temp = calculator.convert_flux_density_to_temperature(45 * u.uJy)
     >>> print(temp)
-    26.841862850954524 K
+    9.66307063e-05 K
 
-    >>> flux_density = calculator.convert_brightness_temperature_to_flux_density(300 * u.K) 
+    >>> flux_density = calculator.convert_brightness_temperature_to_flux_density(300 * u.mK) 
     >>> print(flux_density)
-    558.8285762165939 Jy
+    0.13970714405414847 Jy
 
-Both methods can take a dish radius value as an optional parameter:
+Both methods can take a dish radius value as an optional parameter, otherwise the current value of `calculator.telescope_and_environment.dish_radius` is used:
 
 .. code-block:: python
 
-    >>> temp = calculator.convert_flux_density_to_brightness_temperature(sensitivity_in_flux_density, 30 * u.m)
+    >>> temp = calculator.convert_flux_density_to_brightness_temperature(2.5*u.mJy, 30 * u.m)
 
 
 Conversion between velocity and frequency
@@ -287,15 +287,15 @@ functions:
 
 .. code-block:: python
 
-    >>> freq = calculator.convert_velocity_to_frequency(40 * u.km / u.s)
+    >>> freq = calculator.convert_velocity_to_frequency(400 * u.m / u.s)
     >>> print(freq)
-    54170809.06017989 Hz
+    56038.76799329 Hz
 
-    >>> velocity = calculator.convert_frequency_to_velocity(600 * u.GHz)
+    >>> velocity = calculator.convert_frequency_to_velocity(600 * u.kHz)
     >>> print(velocity)
-    443043.04137931037 km / s
+    4.2827494 km / s
 
-Both methods can take an observing frequency value as an optional parameter:
+Both methods can take an observing frequency value as an optional parameter, otherwise the current value of `calculator.user_input.obs_freq` is used:
 
 .. code-block:: python
 

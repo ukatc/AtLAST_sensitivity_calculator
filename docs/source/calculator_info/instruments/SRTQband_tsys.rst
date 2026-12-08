@@ -30,7 +30,11 @@ Here, :math:`O(\nu, T)` converts a physical temperature to a Rayleigh-Jeans brig
 .. math::
     O(\nu, T) = T\frac{h\nu/kT}{\exp(h\nu/kT)-1}.
 
-For the SRT Q Band Receiver, :math:`T_{rx}` is in the range between 16 K and 23 K over the whole receiver bandwidth, with lower values at the lowest frequencies.
-These values are used in the :math:`T_{sys}` equation above, which is in turn used to calculate the System Equivalent Flux Density used in the overall sensitivity (or integration time) calculation.
+For the SRT Q Band Receiver, :math:`T_{rx}` increases linearly over the whole receiver bandwidth, from 16 to 23K.
+
+.. math::
+    T_{rx} = 0.4118*\nu +2.412
+
+where :math:`\nu` is in GHz. These values are used in the :math:`T_{sys}` equation above, which is in turn used to calculate the System Equivalent Flux Density used in the overall sensitivity (or integration time) calculation.
 
 
