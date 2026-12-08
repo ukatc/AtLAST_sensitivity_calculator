@@ -254,16 +254,43 @@ applicable instrument.
 
 The web application
 -------------------
-The web client consists of a backend based on the `FastAPI web framework <https://fastapi.tiangolo.com/lo/>`__,
-a standard, browser-based HTML/CSS/JavaScript frontend, and a REST API.
+The web client has three parts: a FastAPI backend, a browser-based frontend built with
+HTML, CSS, and JavaScript, and a versioned REST API. The backend renders the frontend
+with the `Jinja templating engine <https://jinja.palletsprojects.com/en/3.1.x/>`__.
+The page's JavaScript uses AJAX requests to send JSON to the API and update the
+calculator interface with the returned results.
 
-The FastAPI application renders the frontend using
-the `Jinja templating engine <https://jinja.palletsprojects.com/en/3.1.x/>`__.
+When a browser requests the application root (``/``), FastAPI renders the calculator
+page and provides the available instrument names. Template context processors supply
+the page with parameter defaults, units, allowed ranges, validation messages, and
+application and API version information. The backend also serves the frontend's
+static resources and JavaScript files.
 
-FastAPI also auto-generates an OpenAPI schema that can be used to render interactive,
-browser-based documentation of the REST API. The documentation can be accessed via the following two URLs:
+Calculation requests are validated against Pydantic request models. User input
+parameters are sent with a value and unit; the request also includes the selected
+instrument and, for sensitivity calculations, whether the result should be expressed
+as brightness temperature. The backend converts supported special units, creates a
+calculator using the submitted user inputs and the default telescope and environment
+parameters, and returns the calculated value and unit as JSON. Invalid inputs or an
+instrument that does not support the requested frequency and bandwidth are reported
+as validation errors on the frontend.
 
-- ``<app_url>/docs`` to render with Swagger UI
-- ``<app_url>/redoc`` to render with Redoc
+The versioned API exposes these endpoints (``<api_version>`` is derived from the
+application package version):
 
-where ``<app_url>`` is the root URL of the application (e.g., ``localhost:8000``).
+* ``POST /<api_version>/sensitivity`` calculates sensitivity from the submitted
+  integration time.
+* ``POST /<api_version>/integration-time`` calculates integration time from the
+  submitted sensitivity.
+* ``GET /<api_version>/param-values-units`` returns parameter defaults, units,
+  allowed ranges, and related validation metadata used to initialise the frontend.
+* ``POST /<api_version>/set-instrument/convert-velocity`` converts a velocity
+  bandwidth to its frequency equivalent.
+* ``POST /<api_version>/set-instrument/applicable-instruments`` determines which
+  instruments support the submitted observing frequency and bandwidth.
+* ``GET /<api_version>/get-instrument/ranges?instrument_name=...`` returns an
+  instrument's observing-frequency and bandwidth ranges.
+
+FastAPI generates an OpenAPI schema for the REST API. Interactive documentation is
+available at ``<app_url>/docs`` (Swagger UI) and ``<app_url>/redoc`` (Redoc), where
+``<app_url>`` is the application's root URL, such as ``http://localhost:8000``.
