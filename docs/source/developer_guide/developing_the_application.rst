@@ -47,10 +47,10 @@ The ``buildpythonpackage`` target in the ``makefile`` performs this step.
 
 .. .. note::
 
-..     FUTURE WORK: The ``atlast_sc`` package should be hosted on a public Python package
-..     registry so that users can install it without cloning the repository. Building, 
-..     testing, and publishing the new package versions should be automated using
-..     GitHub actions.
+..  FUTURE WORK:  Publishing the  atlast_sc package on a public Python package
+..  registry (i.e. PyPI) could be useful so that users can install it without cloning
+..  the repository. In this case; building, testing, and publishing the new package 
+..  versions should be automated using GitHub actions.
 
 The Web Client
 --------------
