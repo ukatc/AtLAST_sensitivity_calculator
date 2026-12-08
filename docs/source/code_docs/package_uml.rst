@@ -3,28 +3,21 @@ AtLAST package
 
 .. uml::
 
-    @startuml atlast_sc_pacakge
+    @startuml atlast_sc_package
 
     left to right direction
 
-    package "calculator" as atlast_sc.calculator {
+    package "atlast_sc" as atlast_sc {
     }
-    package "data" as atlast_sc.data {
+    package "atlast_sc.calculator" as atlast_sc.calculator {
     }
-    package "derived_groups" as atlast_sc.derived_groups {
+    package "atlast_sc.core" as atlast_sc.core {
     }
-    package "exceptions" as atlast_sc.exceptions {
+    package "atlast_sc.parameters" as atlast_sc.parameters {
     }
-    package "models" as atlast_sc.models {
+    package "atlast_sc.instruments" as atlast_sc.instruments {
     }
-    package "utils" as atlast_sc.utils {
-    }
-    atlast_sc.calculator --> atlast_sc.derived_groups
-    atlast_sc.calculator --> atlast_sc.exceptions
-    atlast_sc.calculator --> atlast_sc.models
-    atlast_sc.calculator --> atlast_sc.utils
-    atlast_sc.data --> atlast_sc.exceptions
-    atlast_sc.data --> atlast_sc.utils
-    atlast_sc.models --> atlast_sc.data
-    atlast_sc.models --> atlast_sc.exceptions
+    atlast_sc.calculator --> atlast_sc.core
+    atlast_sc.calculator --> atlast_sc.parameters
+    
     @enduml
