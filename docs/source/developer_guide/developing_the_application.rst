@@ -153,7 +153,12 @@ This will generate ``puml`` files in the current directory, which you can edit a
 
 .. note::
 
-    The ``pyreverse`` tool is "imperfect". You will definitely want to edit the output.
+    ``pyreverse`` infers diagrams from source code; it does not run the application
+    or understand every runtime relationship, which is to say that the tool is 
+    “imperfect”. The generated diagrams can sometimes 
+    include implementation details that obscure the architecture. Treat them as a 
+    starting point: review the classes and relationships, add or correct anything 
+    missing, and simplify the layout for the intended audience.
 
 See `here <https://pylint.readthedocs.io/en/latest/pyreverse.html>`__ for
 information on how to use ``pyreverse``.
