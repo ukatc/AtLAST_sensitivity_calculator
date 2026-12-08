@@ -127,28 +127,82 @@ Web client tests
 ----------------
 Unit tests for the FastAPI application are located in the ``fastapi_tests`` directory.
 
-Changes from calculator v1.0
+Changes from calculator v.1
 ----------------------------
-- Refactored the codebase to have a more modular structure for the calculation process. In the
-  previous version, the code was structured in a singular streamlined process that made it difficult
-  to modify the calculation process. The new structure allows for better organisation of the
-  code and makes it easier to add new instruments or to modify the calculation process in the
-  future. These changes include separating the calculation input parameters into different classes 
-  based on their category, and introducing instrument modules where instrument data and methods are 
-  stored (see :ref:`Class Structure <class structure>` for high level view of the new structure).
+The changes were delivered across ``2.0.0-beta`` (29 May 2026) and ``2.0.0``
+(25 November 2026):
 
-- Introduced instrument modules where instrument data and methods are stored. The users can 
-  select the instrument they want to use and the relevant data and methods for that instrument 
-  will be used in the calculations (see section  in :ref:`Instrument Selection <instrument selection>`
-  for more details.). This is a significant change from the previous version where
-  all of the data and methods for a generic heterodyne instrument were stored in a single module. 
-  This new structure makes it easier to add new instruments in the future (see section in 
-  :ref:`Add a New Instrument <add new instrument>`).
+- **Modular architecture and instrument-specific calculations**
+  
+  The previous version used a single, streamlined calculation flow.
+  The code was reorganised into a core, instruments, and parameters packages.
+  
+  User inputs, telescope and environment settings, and derived values are separated 
+  into parameter classes. Instrument behaviour and data have moved into instrument-specific 
+  Python modules and YAML files, making it easier to extend the calculator. 
+  Each instrument module calculates its own system temperature, so the selected
+  instrument supplies the instrument-specific value to be used by the calculator.
+  
+  The 2.0.0-beta version added modules for CHAI, FINER, MUSCAT, SEPIA, and TIFUUN; 
+  version 2.0.0 added ALMA and ALMA WSU.
 
-.. .. TODO::
+  The calculator can select an applicable instrument from the observing frequency
+  and bandwidth, lets CLI users request an instrument and list instrument ranges,
+  and checks that a requested instrument supports the inputs. 
+  
+  The default observing frequency changed from 100 GHz to 406 GHz. 
+  
+  See :ref:`Class Structure <class structure>`,
+  :ref:`Instrument Selection <instrument selection>`, and
+  :doc:`Add a New Instrument <adding_new_instrument>`.
 
-..     **ILGIN TO FOLLOW-UP**
+- **CLI, units, and validation** 
+  
+  CLI users can supply custom telescope and environment parameters and specify
+  an instrument preference order for overlapping instrument ranges. 
+  
+  Sensitivity can be displayed as either flux density or brightness temperature. 
+  Bandwidth can be supplied as a velocity, and conversion helpers support conversions between
+  frequency and velocity as well as between flux density and temperature. The backend
+  recognises these special units during validation and converts all bandwidth values to Hz
+  when comparing instrument ranges. 
+  
+  Validation was added for instrument choices and
+  preference lists, with clearer errors for invalid or inapplicable choices.
 
-..     This section needs to be significantly longer. You've refactored the entire code,
-..     added the ability to use units, included instrument modules and (will eventually) update
-..     the web ui as well.  All of that needs to be captured.   ASC-118 
+- **Web client and REST API** 
+
+  The interface was reorganised into a user input area and an instrument area. 
+  
+  Users can select an instrument, inspect its available ranges, and follow links 
+  to instrument documentation. 
+  
+  The UI also displays the application version, supports sensitivity output in flux 
+  density or brightness temperature, and checks the selected instrument against the 
+  observing frequency and bandwidth. 
+  
+  The API gained requests for unit conversion, applicable-instrument
+  checks, and instrument ranges; calculation requests also carry the selected
+  instrument to the backend. 
+  
+  Additional web client updates include improved responsive layouts, a fix for 
+  polarisation changes not enabling the Calculate button, and updated EU flag and 
+  funding acknowledgement assets.
+
+- **Testing, documentation, and packaging** 
+  
+  Tests and utilities were updated for the modular structure; coverage was added for 
+  the new functionality and the FastAPI test suite was populated. 
+  
+  The test environment moved from Ubuntu 22.04 and Python 3.10 to Ubuntu 24.04 and 
+  Python 3.13. 
+  
+  Documentation was expanded for the new package structure, instrument pages, special 
+  units, instrument preference order, and conversion helpers. 
+  
+  Installation instructions were updated for the new dependency versions, and Docker 
+  instructions were removed.
+
+  The beta added a quickstart guide and initial instrument walkthrough notebooks.
+  Version 2.0.0 added walkthrough notebooks for the newly added instruments and
+  further updates to the user and developer guides.
