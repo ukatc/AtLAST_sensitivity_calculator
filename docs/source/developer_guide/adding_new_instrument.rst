@@ -3,18 +3,18 @@ Adding a New Instrument
 When an instrument needs to be added to the calculator, a couple of files need to be created 
 and modified to be able to integrate the new instrument to the existing calculator process. 
 
-- creation of a YAML file with the name of the instrument
-- creation of a Python module with the name of the instrument
+- a YAML file with the name of the instrument
+- a Python module with the name of the instrument
 - modifications to the configuration file
 
-These changes will be made in the respective sub-directories and files within the 
+These changes will need to be made in the respective sub-directories and files within the 
 *atlast_sc/instruments* directory. Details of these steps are provided in the 
 following sub-sections. Once the required files are created and modified, the new instrument
 should be visible on the CLI as well as the local version of the web UI and will be used in 
 calculations when the user input parameters correspond to the instrument's operational ranges.
 It should be noted that once the required files are in place, the developer should make sure to 
-update the documentation to include the new instrument and its details, and to provide an example
-of how to use it in calculations.
+update the documentation and test suite to include the new instrument and its details, and to 
+provide an example of how to use it in calculations.
 
 For the following sections, we will take "Example" as the name of the new instrument to be added, 
 and we will use this name in the examples provided.
@@ -52,8 +52,8 @@ There are a couple of key points to note about the format of the YAML file:
 - Any recognised *astropy* units can be used for the unit entry. 
 - If a parameter does not have a unit, the unit entry can be omitted.
 
-It should be noted that the order of entries in the YAML file is not important, however the format 
-of the entries should be followed as shown above to maintain consistency. For more details on the 
+The order of entries in the YAML file is not important, however the format 
+of the entries should be as shown above to maintain consistency. For more details on the 
 format and content of the YAML file, the Default instrument YAML file could be taken as a template 
 and the other instrument YAML files could be taken as examples of how these files could be customised.
 
@@ -204,19 +204,18 @@ it will be available for selection in the calculator.
 
 Additionally, there is a section in the configuration file where the default order of the instruments 
 for the calculations is set. The new instrument should be added to this list in the place that it is
-preferred by the user. Note that this order will be considered as the default order of the instruments 
-for the calculations unless the user changes this order via the CLI.
+preferred by the user. A newly created ``Calculator`` instance uses this list as its default instrument
+preference order.
 
 .. code:: python
 
     self._instrument_order_preference = ["inst1", "inst2", "inst3", 
                               "inst4", your custom instrument name]
 
-
-As mentioned above, the user can change the order of the instruments in their code for the calculations 
-using the calculator object. For example, a user might want to focus on using a particular instrument 
-and to ensure that the instrument in question always gets picked for its valid range of frequencies and
-bandwidths.
+When the calculator is reset, the ``instrument_order_preference`` does not get reset
+to the default order, but remains as it was set by the user. Create a new ``Calculator`` instance to 
+use the default instrument order or simply change the instrument order preference of the ``Calculator``
+object by setting a new value to the ``instrument_order_preference`` property.
 
 .. code:: python
     
