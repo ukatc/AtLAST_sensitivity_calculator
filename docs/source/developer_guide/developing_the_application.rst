@@ -45,10 +45,12 @@ This will create a source distribution (``tar.gz`` file) and a built distributio
 
 The ``buildpythonpackage`` target in the ``makefile`` performs this step.
 
-.. note::
+.. .. note::
 
-    FUTURE WORK: The ``atlast_sc`` package will be hosted on a publicly available server.
-    Building and deploying the package should be automated using GitHub actions.
+..     FUTURE WORK: The ``atlast_sc`` package should be hosted on a public Python package
+..     registry so that users can install it without cloning the repository. Building, 
+..     testing, and publishing the new package versions should be automated using
+..     GitHub actions.
 
 The Web Client
 --------------
