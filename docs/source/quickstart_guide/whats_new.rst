@@ -5,7 +5,32 @@ The AtLAST Sensitivity Calculator was first developed as part of the AtLAST Desi
 
 Representation of real instruments
 ++++++++++++++++++++++++++++++++++
-Version 1 of the calculator assumed a generic coherent receiver with a receiver temperature linearly dependent on frequency in :doc:`the radiometer equation <../calculator_info/sensitivity>`. In this new version, we have worked with builders of (sub-)mm instruments to understand how to represent their instruments that have been or are being built for other telescopes in the code so that they can be used as examples of the different types of instrument that will be built for AtLAST. These instruments include high resolution heterodyne spectrometers, continuum cameras using Kinetic Inductance Detector (KID) technology and an Integrated Field Unit using KID technology. Initially, this included the following five instruments:
+Version 1 of the calculator assumed a generic coherent receiver with a receiver temperature linearly dependent on frequency. The sensitivity / integration time is dependent on the System Equivalent Flux Density (SEFD), which is given by (see the :doc:`sensitivity <../calculator_info/sensitivity>` page for more information):
+
+.. math::
+    SEFD = \frac{2kT_\mathrm{sys}}{\eta_\mathrm{A}A_\mathrm{g}}
+
+where
+
+* :math:`k` is the Boltzmann constant
+* :math:`\eta_\mathrm{A}` is the dish efficiency
+* :math:`A_\mathrm{g}` is the geometric dish area
+* :math:`T_\mathrm{sys}` is the system temperature
+
+The system temperature is then calculated as:
+
+.. math::
+    T_\mathrm{sys} = \frac{1}{\eta_\mathrm{eff} \mathfrak{t}} \times [T_\mathrm{rx} + (\eta_\mathrm{eff} T_\mathrm{sky}) + (1-\eta_\mathrm{eff}) O(\nu, T_\mathrm{amb})]
+
+where
+
+* :math:`\eta_{eff}` is the forward efficiency
+* :math:`\mathfrak{t}` is the atmospheric transmittance, defined as :math:`\mathfrak{t} = \textrm{exp}^{(-\tau_{atm})}`
+* :math:`T_{rx}` is the receiver temperature
+* :math:`T_{sky}` is the sky temperature
+* :math:`T_{amb}` is the ambient temperature
+
+In this new version, we have worked with builders of (sub-)mm instruments to understand how to represent their instruments that have been or are being built for other telescopes in the code so that they can be used as examples of the different types of instrument that will be built for AtLAST. These instruments include high resolution heterodyne spectrometers, continuum cameras using Kinetic Inductance Detector (KID) technology and an Integrated Field Unit using KID technology. Initially, this included the following five instruments:
 
 * CHAI
 * FINER
@@ -13,7 +38,7 @@ Version 1 of the calculator assumed a generic coherent receiver with a receiver 
 * SEPIA
 * TIFUUN
 
-For the heterodyne instruments, we can represent their sensitivity the same way we did for the generic coherent receiver, but this time using measured receiver temperatures, which were provided by the instrument builders as either a constant per band or a parameterised equation for the dependence on frequency. KIDs have different noise properties. Noise in a KID-based system is better described by its noise equivalent power (NEP) than by a receiver temperature because the system’s sensitivity depends on the sky and ambient temperatures. An equivalent system temperature for KID instruments can be defined as follows:
+For the heterodyne instruments, we can represent their sensitivity the same way we did for the generic coherent receiver, but this time using measured receiver temperatures, which were provided by the instrument builders as either a constant per band or a parameterised equation for the dependence on frequency. KIDs have different noise properties. Noise in a KID-based system is better described by its noise equivalent power (NEP) than by a receiver temperature because the system's sensitivity depends on the sky and ambient temperatures. An equivalent system temperature for KID instruments can be defined as follows:
 
 .. math::
     T_\mathrm{sys} = \frac{\mathrm{NEP}}{k\,\eta_\mathrm{chip}\,\eta_\mathrm{co}\,\eta_\mathrm{eff}\,t_\mathrm{r}\,\sqrt{2n_\mathrm{pol}\,\Delta\nu} } \label{etsysmkid}
@@ -30,15 +55,17 @@ where
 
 This system temperature can be used directly to calculate the system equivalent flux density (SEFD), as for heterodyne instruments. The same equation can then be used to calculate integration times and sensitivities for all the instrument types proposed for the observatory.
 
-We therefore re-arranged the calculator so that the user input, telescope and environment parameters, in addition to receiver parameters, are passed to the instrument module for the chosen instrument, which calculates the system temperature and then returns this to the core calculator for the SEFD and final sensitivity equation. For more details on the instruments and their system temperature calculations see :doc:`the instrument overview <../calculator_info/instrument_overview>`. For information on how to make use of these in the command line interface see :ref:`the instrument selection <section_instrument_selection>` section. Jupyter notebooks are also provided to demonstrate their usage and to show users the underlying calculations for each instrument.
+The generic receiver used in version 1 can still be accessed by selecting the instrument labelled 'Default'. However, note that this will not provide exactly the same results as before as improvements have been made to the treatment of temperatures in the code, as detailed :ref:`below <section_temperature_changes>`.
 
-For the command line interface, the calculator has been designed to dynamically select an instrument based on the user input, specifically the observing frequency and bandwidth. For each instrument, the instrument builders have defined a range of observing frequencies and bandwidths over which it is appropriate. An instrument order preference sets which instrument gets chosen when more than one is selectable for the current user input parameters. This process means that the user is always provided with an instrument relevant to their observations without needing to look up the appropriate instrument.
+This introduction of instrument modules to handle the system temperature calculation led us to re-arrange the calculator so that the user input, telescope and environment parameters, in addition to receiver parameters, are passed to the instrument module for the chosen instrument, which calculates the system temperature and then returns this to the core calculator for the SEFD and final sensitivity equation. For more details on the instruments and their system temperature calculations see :doc:`the instrument overview <../calculator_info/instrument_overview>`. For information on how to make use of these in the command line interface see :ref:`the instrument selection <section_instrument_selection>` section. `Jupyter notebooks <https://github.com/ukatc/AtLAST_sensitivity_calculator/tree/main/Jupyter_Notebooks/Instrument_Walkthroughs>`__ are also provided to demonstrate their usage and to show users the underlying calculations for each instrument.
+
+For the command line interface, the calculator has been designed to dynamically select an instrument based on the user input, specifically the observing frequency and bandwidth. For each instrument, the instrument builders have defined a range of observing frequencies and bandwidths over which it is appropriate. An instrument order preference sets which instrument gets chosen when more than one is selectable for the current user input parameters. This process means that if there is an instrument fit for the science case, it will be automatically chosen by the software. If not, the default noise limits will be used.
 
 However, if the user wishes to choose a different instrument to the one that is dynamically selected, they also have that option. For a specific calculation, they can use :meth:`chosen_instrument <atlast_sc.calculator.Calculator.chosen_instrument>` to select a specific instrument (although errors will be given if the instrument is not available for the current observing frequency or bandwidth). They can also change the :meth:`instrument_order_preference <atlast_sc.calculator.Calculator.instrument_order_preference>` if they wish to ensure a given instrument is always chosen for the parameter space where it is valid.
 
 The code has been designed to make it possible to add further instruments. This involves creating a module that calculates the system temperature, a text file that contains the relevant constants and operational observing frequencies and bandwidths, adding the new instrument to the configuration module, creating a documentation page and creating a Jupyter notebook to demonstrate the instrument. The workflow to achieve this is described in :doc:`adding a new instrument <../developer_guide/adding_new_instrument>`. This workflow has been tested by the teams behind the :doc:`MISTRAL continuum camera <../calculator_info/instruments/mistral_tsys>` and the :doc:`SRT Q Band heterodyne receiver <../calculator_info/instruments/SRTQband_tsys>`. We have also added the :doc:`ALMA and ALMA WSU receivers <../calculator_info/instruments/alma_tsys>` using this process.
 
-The generic receiver used in version 1 can still be accessed by selecting the instrument labelled 'Default'. However, note that this will not provide exactly the same results as before as improvements have been made to the treatment of temperatures in the code, as detailed :ref:`below <section_temperature_changes>`.
+
 
 Code refactor
 +++++++++++++
@@ -71,7 +98,7 @@ to store the parameters that are used in these calculations somewhere that makes
 sense with respect to the core calculator. This has been achieved by creating a separate 
 class for each instrument, which contains the parameters that are relevant to that instrument. 
 This setup makes it trivial to add new instruments to the process in the future without 
-having to modify the core calculator or its process.
+having to modify the core calculator or the process by which the sensitivity is calculated.
 
 Additionally, the calculated integration time or sensitivity was previously stored in the
 same parameter as their relative user input. For example, if the user wanted to calculate
@@ -84,50 +111,51 @@ and calculated values, for example, the user can provide a sensitivity in mJy fo
 equation and the calculated sensitivity value for another can be output in K.
 
 
-.. note::
+Backwards Incompatibility
++++++++++++++++++++++++++
 
-    Users should note that some of these changes have resulted in some backwards incompatibility. Anyone who has code that used the previous version of the calculator will need to update any commands related to setting or viewing parameters. 
+Users should note that some of these changes have resulted in some backwards incompatibility. Anyone who has code that used the previous version of the calculator will need to update any commands related to setting or viewing parameters. 
 
-    The parameters are now stored in the classes ``user_input``, ``telescope_and_environment`` and ``derived_parameters`` rather than directly in the calculator class. For instance, in version 1, a user input parameter could be changed by calling:
+The parameters are now stored in the classes ``user_input``, ``telescope_and_environment`` and ``derived_parameters`` rather than directly in the calculator class. For instance, in version 1, a user input parameter could be changed by calling:
 
-    .. code-block:: python
+.. code-block:: python
 
-        calculator.bandwidth = 50*u.GHz
+    calculator.bandwidth = 50*u.GHz
 
-    whereas in version 2 this now needs to be:
+whereas in version 2 this now needs to be:
 
-    .. code-block:: python
+.. code-block:: python
 
-        calculator.user_input.bandwidth = 50*u.GHz   
+    calculator.user_input.bandwidth = 50*u.GHz   
 
-    Similarly, the class needs to be included when checking the current value of each parameter, e.g.:
+Similarly, the class needs to be included when checking the current value of each parameter, e.g.:
 
-    .. code-block:: python
+.. code-block:: python
 
-        print(calculator.telescope_and_environment.eta_eff)
-        print(calculator.derived_parameters.T_sky)
+    print(calculator.telescope_and_environment.eta_eff)
+    print(calculator.derived_parameters.T_sky)
 
-    The full list of parameters in each class is shown in :doc:`Inputs to the Calculation <../calculator_info/calculation_inputs>`.
+The full list of parameters in each class is shown in :doc:`Inputs to the Calculation <../calculator_info/calculation_inputs>`.
 
-    The way in which the current parameters can be displayed has also changed. Previously it was necessary to use ``print()``:
+The way in which the current parameters can be displayed has also changed. Previously it was necessary to use ``print()``:
 
-    .. code-block:: python
+.. code-block:: python
 
-        print(calculator.user_input)
-        print(calculator.instrument_setup)
-        print(calculator.derived_parameters)
+    print(calculator.user_input)
+    print(calculator.instrument_setup)
+    print(calculator.derived_parameters)
 
-    Now there is a .show() method for each of these classes:
-    
-    .. code-block:: python
+Now there is a .show() method for each of these classes:
 
-        calculator.user_input.show()
-        calculator.telescope_and_environment.show()
-        calculator.derived_parameters.show()
+.. code-block:: python
+
+    calculator.user_input.show()
+    calculator.telescope_and_environment.show()
+    calculator.derived_parameters.show()
 
 Unit conversions
 ++++++++++++++++
-In version 1 of the calculator, each of our user inputs only accepted one type of unit (frequency (Hz) for observing frequency and bandwidth, flux density (Jy) for sensitivity, time (s) for integration time and degrees for elevation, with number of polarisations and weather being unitless). For the narrow channels common in spectral line observations, it is often useful to specify channel width as a velocity and sensitivity as a brightness temperature. The calculator now accepts bandwidth in km/s and sensitivity in K using Astropy units, for example:
+In version 1 of the calculator, each of our user inputs only accepted one type of unit (frequency (Hz) for observing frequency and bandwidth, flux density (Jy) for sensitivity, time (s) for integration time and degrees for elevation, with number of polarisations and weather being unitless). For the narrow channels common in spectral line observations, it is often useful to specify channel width as a velocity and sensitivity as a brightness temperature. The calculator now accepts bandwidth in m/s or km/s and sensitivity in mK or K using Astropy units, for example:
 
 .. code-block:: python
 
@@ -154,7 +182,7 @@ For more details see the section on :ref:`unit conversions <section_unit_convers
 
 Web client updates
 ++++++++++++++++++
-The web client can be run locally and is also available on the `AtLAST website <https://senscalc.atlast.uio.no/>`__. The above implementations for the new instruments and the unit conversions have been propagated into the web client, which now includes an instrument selection box. As well as allowing the user to select the instrument they desire, it provides information on the instruments available for the current observing frequency and bandwidth and the applicable parameter ranges for the currently selected instrument, as well as a link to this documentation for more information. Error messages are provided if the user selects an instrument that does not fit with the currently selected frequency and bandwidth. Extra information has also been added to describe each of the input parameters. Below we show versions 1 and 2 of the web client for a side-by-side comparison.
+The web client can be run locally and is also available on the `AtLAST website <https://senscalc.atlast.uio.no/>`__. The above implementations for the new instruments and the unit conversions have been propagated into the web client, which now includes an instrument selection box. As well as allowing the user to select the instrument they desire, it provides information on the instruments available for the current observing frequency and bandwidth and the applicable parameter ranges for the currently selected instrument, as well as a link to this documentation for more information. Error messages are provided if the user selects an instrument that does not fit with the currently selected frequency and bandwidth. Extra information has also been added to describe each of the input parameters. Below we show versions 1 and 2 of the web client for a comparison.
 
 .. image:: imgs/web-v1.png
     :alt: Version 1 of the web client
@@ -183,7 +211,7 @@ During the process of working with the instrument builders to understand their i
 
 * The contribution from the cosmic microwave background (CMB) was being counted twice as it was included in the output from the *am* code and also again in our equation for the sky temperature. We changed this so that it is only included in the sky temperature equation and not in the *am* code output. This change has the greatest effect at the lowest frequencies, where it can reach 15%.
 * The CMB temperature was not being multiplied by the transmittance. This factor has now been added.
-* All of the temperatures that contribute to the noise should be Rayleigh-Jeans brightness temperatures, as described in, e.g., section 13.2.1 of Interferometry and Synthesis in Radio Astronomy. This was not the case and so we have changed the *am* code output to ensure that our atmospheric temperature is a Rayleigh-Jeans brightness temperature and adapted our CMB temperature and ambient temperature using equation 10 from ALMA memo 602. Note that the receiver temperature remains unchanged as it was already defined as a Rayleigh-Jeans brightness temperature.
+* All of the temperatures that contribute to the noise should be Rayleigh-Jeans brightness temperatures, as described in, e.g., section 13.2.1 of Interferometry and Synthesis in Radio Astronomy. The previous version has been using thermodynamic brightness temperatures instead, so we have changed the *am* code output to ensure that our atmospheric temperature is a Rayleigh-Jeans brightness temperature and adapted our CMB temperature and ambient temperature using equation 10 from ALMA memo 602. Note that the receiver temperature remains unchanged as it was already defined as a Rayleigh-Jeans brightness temperature.
 
 The following plot shows the ratio between the final system temperature after taking into account these changes compared to the original system temperature from version 1 of the code. From this we can see that, for most frequencies, the new results are within 10% of the previous values. This means that estimates made with the previous version are still good estimates given that many other aspects of the telescope will not be known to this level of accuracy until the telescope is built. 
 
