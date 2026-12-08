@@ -231,7 +231,7 @@ user input parameters.However, instrument selection is done slightly differently
 and the web UI.
 
 In the CLI, the instrument selection is executed when the user inputs observing frequency and/or
-bandwidth values. The calculator will automatically choose an applicable instrument according to 
+bandwidth values. The calculator will automatically choose the first applicable instrument according to 
 the user input parameters. If there are no applicable instruments, the calculator will proceed with 
 the Default instrument. If the user has specified an instrument preference order, the calculator 
 will use the first applicable instrument in the list. If the user wants to override the instrument 
@@ -251,16 +251,6 @@ In the web UI, the instrument specific equations are only considered if the inst
 right side of the interface. The calculation will only be performed when the user input parameters correspond
 to the selected instrument. Different to the CLI, the calculator in the web UI does not automatically choose an
 applicable instrument. 
-
-
-.. _add new instrument:
-
-Adding a New Instrument
-----------------------------------------
-The application is constructed in a specific way that allows new instruments to be added to the
-calculation process. When an instrument needs to be added to the calculator, a couple of steps 
-need to be executed within the *atlast_sc/instruments* directory. The process is detailed in the
-:doc:`Adding a New Instrument <adding_new_instrument>` section of the developer guide. 
 
 The web application
 -------------------
