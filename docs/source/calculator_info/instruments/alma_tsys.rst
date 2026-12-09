@@ -3,7 +3,7 @@ ALMA system temperature
 
 The Atacama Large Millimeter/submillimeter Array (`ALMA <https://almascience.eso.org/>`__) is an interferometer on the Chajnantor Plateau. It has dual polarisation heterodyne receivers that cover 10 bands from 35 to 950 GHz. It is set-up to cover channel spacings from 15.25 kHz to 7.5 GHz. The receiver temperatures for each band are shown in a table below. (See `Cortes et al. 2026 <https://almascience.eso.org/documents-and-tools/cycle13/alma-technical-handbook>`__ for more details.) 
 
-Here in the AtLAST sensitivity calculator, we use these receivers as exemplars of heterodyne instruments capable of working at these frequencies.
+Here in the AtLAST sensitivity calculator, we use these receivers as exemplars of heterodyne instruments capable of working at these frequencies, noting that here we are demonstrating how they would work on a single-dish telescope with the currently expected properties of AtLAST for point source observations.
 
 ALMA is about undergo a Wideband Sensitivity Upgrade (WSU) and so we also include a module that demonstrates the expected improvements from this (the numbers for this are from `Santander-Vela et al. 2022 <https://www.eso.org/sci/facilities/alma/developmentstudies/ALMAFEDigitizerWGreportdraft220220909.pdf>`__ and `ALMA memo 621 <https://library.nrao.edu/public/memos/alma/main/memo621.pdf>`__). This will decrease the smallest channel spacing to 13.5 kHz. The maximum instantaneous bandwidth has not yet been decided so here we will assume the goal of 32 GHz. The receiver temperature requirements are also included in the table. 
 
