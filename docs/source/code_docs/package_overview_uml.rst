@@ -1,11 +1,9 @@
-AtLAST package
-^^^^^^^^^^^^^^
+overview
+^^^^^^^^
 
 .. uml::
 
     @startuml atlast_sc_package
-
-    left to right direction
 
     package "atlast_sc" as atlast_sc {
     }
@@ -19,5 +17,6 @@ AtLAST package
     }
     atlast_sc.calculator --> atlast_sc.core
     atlast_sc.calculator --> atlast_sc.parameters
-    
+
     @enduml
+    
