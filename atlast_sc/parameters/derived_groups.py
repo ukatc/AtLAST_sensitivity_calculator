@@ -5,9 +5,10 @@ import astropy.units as u
 from astropy import constants
 from atlast_sc.core.exceptions import CalculatedValueInvalidWarning
 
-# I'm not sure if this is the best place for this function.
-# It's needed both here and also in the instrument modules. 
-# Some validation is probably needed here. E.g. ensuring temperature and frequency have astropy units.
+# NOTE: This is not the best place for this function.
+# It's needed both here and also in the instrument modules. However, it makes more 
+# sense to have it here to avoid importing the Instrument module here. Might make
+# more sense to move it to a logical place in core.utils in the future.
 def noise_temperature(temperature, frequency):
     """
     Function to convert a thermodynamic temperature to a Rayleigh-Jeans brightness temperature.
