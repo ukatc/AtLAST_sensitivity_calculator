@@ -11,7 +11,8 @@ from atlast_sc_tests.utils import does_not_raise
 
 from atlast_sc.core.parameter_setup import ParameterSetup
 from atlast_sc.core.models import DerivedParams, CalculationInput
-from atlast_sc.core.exceptions import InstrumentNotApplicableException, ValueOutOfRangeException
+from atlast_sc.core.exceptions import InstrumentNotApplicableException, \
+                ValueOutOfRangeException, CalculatedValueInvalidWarning
 
 class TestCalculator:
 
@@ -193,10 +194,10 @@ class TestCalculator:
             ('eta_pol', 0.7, True, does_not_raise(),False),
 
             # default values with 1700 micron surface_rms results in divide by 0
-            ('surface_rms', 1700 * u.micron, True, pytest.raises(ValueError),False),
+            ('surface_rms', 1700 * u.micron, True, pytest.raises(CalculatedValueInvalidWarning),False),
             ('eta_eff', 0, False, pytest.raises(ValueOutOfRangeException),False),
             # default values with 0.002 K T_amb results in too large noise temp 
-            ('T_amb', 0.002 * u.K, True, pytest.raises(ValueError),False),
+            ('T_amb', 0.002 * u.K, True, pytest.raises(CalculatedValueInvalidWarning),False),
             ('eta_ill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
             ('eta_spill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
             ('eta_block', 1.1, False, pytest.raises(ValueOutOfRangeException),False),

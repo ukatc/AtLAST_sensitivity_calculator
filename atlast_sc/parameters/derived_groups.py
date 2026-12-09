@@ -3,6 +3,7 @@ from scipy.interpolate import RegularGridInterpolator
 import numpy as np
 import astropy.units as u
 from astropy import constants
+from atlast_sc.core.exceptions import CalculatedValueInvalidWarning
 
 # I'm not sure if this is the best place for this function.
 # It's needed both here and also in the instrument modules. 
@@ -16,7 +17,7 @@ def noise_temperature(temperature, frequency):
     ratio = (constants.h*frequency)/(constants.k_B*temperature)
     noise_temp = temperature*(ratio/np.expm1(ratio))
     if noise_temp == 0:
-        raise ValueError("A modified parameter input has resulted in noise temperature " +
+        raise CalculatedValueInvalidWarning("A modified parameter input has resulted in noise temperature " +
                          "value of 0. Please check your modified parameter values and try " + 
                          "again.")
     return noise_temp
@@ -157,7 +158,7 @@ class Efficiencies:
             np.exp(-(4 * np.pi * surface_rms / wavelength)**2)
 
         if float(eta_a_quantity.value) == 0.0:
-            raise ValueError("A modified parameter input has resulted in eta_a (dish efficiency) value of 0. " \
+            raise CalculatedValueInvalidWarning("A modified parameter input has resulted in eta_a (dish efficiency) value of 0. " \
             "Please check your modified parameter values and try again.")
 
         return eta_a_quantity.value
