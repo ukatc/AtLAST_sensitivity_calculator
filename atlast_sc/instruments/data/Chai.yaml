@@ -1,3 +1,4 @@
+# name and allowed_ranges are required for all instruments
 name: "Chai"
 allowed_ranges:
   observing_frequency: 
@@ -6,6 +7,7 @@ allowed_ranges:
   bandwidth: 
     ranges: [(6.1e4-4e9)]
     unit: Hz
+# Include all constant parameters required by your instrument module here
 receiver_temperature: 
   values: [100.0, 200.0]
   unit: K

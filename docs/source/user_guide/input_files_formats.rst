@@ -3,7 +3,7 @@ Input files and formats
 
 The :meth:`read_from_file <atlast_sc.utils.FileHelper.read_from_file>` method of
 the :class:`FileHelper <atlast_sc.utils.FileHelper>` class can read input parameters
-from a file. See :doc:`User input <../calculator_info/user_input>` for
+from a file. See :doc:`User input <../calculator_info/calculation_inputs>` for
 the list of expected input parameters. Any parameters not provided in the
 input file will be assigned their default value.
 
@@ -33,7 +33,7 @@ For the above to work, there must be a space between ``<value>`` and ``<unit>`` 
 YAML files
 ^^^^^^^^^^
 
-YAML files should have the extension ``yaml``, ``yml``, ``YAML``, or ``YML``.
+YAML files should have the extension ``.yaml``, ``.yml``, ``.YAML``, or ``.YML``.
 
 An example YAML file might contain the following:
 
@@ -49,7 +49,7 @@ This formatting is very similar to the formatting of a python dictionary, but fo
 
 JSON files
 ^^^^^^^^^^
-JSON files should have the extension ``json`` or ``JSON``.
+JSON files should have the extension ``.json`` or ``.JSON``.
 
 An example JSON file might contain the following:
 
