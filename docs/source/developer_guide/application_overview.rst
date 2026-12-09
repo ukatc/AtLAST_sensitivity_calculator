@@ -31,7 +31,7 @@ Packages and modules
 ^^^^^^^^^^^^^^^^^^^^
 Below is an overview of each package and module included in the
 ``atlast_sc`` package. More detailed information on parameters and relationships is provided in the
-:doc:`Public API <../code_docs/public_api>` and :doc:`UML diagrams <../code_docs/uml>`
+:doc:`Python API <../code_docs/python_api>` and :doc:`UML diagrams <../code_docs/uml>`
 sections.
 
 
@@ -137,7 +137,7 @@ modifiable parameters are updated.
 
 The derived group classes are ``AtmosphereParams``, ``Efficiencies``, and
 ``Temperatures``. These classes support the calculator’s internal derivations 
-and are not intended as part of its supported public API.”
+and are not intended as part of its supported Python API.”
 
 .. _class structure:
 
