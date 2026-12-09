@@ -19,6 +19,7 @@ Class diagrams
 **************
 
 .. include:: calculator_uml.rst
+.. include:: calculator_uml_2.rst
 .. include:: data_model_uml.rst
 .. include:: exceptions_uml.rst
 .. include:: utils_uml.rst

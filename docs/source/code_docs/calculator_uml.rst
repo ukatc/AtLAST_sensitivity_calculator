@@ -1,17 +1,16 @@
 Calculator
 ^^^^^^^^^^
 
+`Calculator - ParameterSetup`
+
 .. uml::
 
     @startuml calculator
 
     top to bottom direction
 
-    class "AtmosphereParams" as derived_groups.AtmosphereParams {
-      AtmosphereParams()
-      calculate_atmospheric_temperature(obs_freq : Quantity, weather: float) : Quantity
-      calculate_tau_atm(obs_freq : Quantity, weather : float, elevation : Quantity) : float
-    }
+    scale 0.7
+
     class "Calculator" as calculator.Calculator {
       user_input : UserInputParameters
       telescope_and_environment : TelescopeAndEnvironmentParameters
@@ -45,25 +44,5 @@ Calculator
       _calculate_derived_parameters()
       reset()
     }
-    class "Efficiencies" as derived_groups.Efficiencies {
-      eta_a : float
-      eta_s : float
-      Efficiencies(obs_freq : Quantity, surface_rms : Quantity,
-      eta_ill : float, eta_spill : float, eta_block : float, eta_pol : float)
-    }
-    class "Temperatures" as derived_groups.Temperatures {
-      T_rx : Quantity
-      T_sys : Quantity
-      Temperatures(obs_freq : Quantity, T_cmb : Quantity, T_amb : Quantity,
-      g : float, eta_eff : float, T_atm : Quantity, tau_atm: float)
-    }
     calculator.Calculator *-- core.ParameterSetup
-    core.ParameterSetup *-- models.CalculationInput
-    core.ParameterSetup *-- models.CalculationResult
-    core.ParameterSetup *-- models.DerivedParams
-    models.CalculationInput *-- models.UserInput
-    models.CalculationInput *-- models.TelescopeAndEnvironment
-    core.ParameterSetup ..> derived_groups.AtmosphereParams
-    core.ParameterSetup ..> derived_groups.Efficiencies
-    core.ParameterSetup ..> derived_groups.Temperatures
     @enduml
