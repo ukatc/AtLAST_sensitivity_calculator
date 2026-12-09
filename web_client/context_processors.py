@@ -1,12 +1,16 @@
 import math
 from fastapi import Request
+from atlast_sc import __version__
 from atlast_sc.core.data import Data
-from web_client import utils
+
+
+def project_version(request: Request):
+    return dict(project_version=__version__)
 
 
 def api_version(request: Request):
     def version():
-        return utils.version_num_for_url()
+        return __version__
 
     return dict(api_version=version)
 

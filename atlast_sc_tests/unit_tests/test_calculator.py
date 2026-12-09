@@ -1,15 +1,17 @@
 import copy
 import pytest
 import astropy.units as u
+from pydantic import ValidationError
+
 from atlast_sc.calculator import Calculator
 from atlast_sc.instruments.classes.Finer import Finer
-from atlast_sc.core.utils import FileHelper
+
+from atlast_sc.core.utils import FileHelper, DataHelper
+from atlast_sc_tests.utils import does_not_raise
+
 from atlast_sc.core.parameter_setup import ParameterSetup
 from atlast_sc.core.models import DerivedParams, CalculationInput
-from atlast_sc.core.utils import DataHelper
-from atlast_sc.core.exceptions import InstrumentNotApplicableException
-from atlast_sc_tests.utils import does_not_raise
-from pydantic import ValidationError
+from atlast_sc.core.exceptions import InstrumentNotApplicableException, ValueOutOfRangeException
 
 class TestCalculator:
 
@@ -114,6 +116,15 @@ class TestCalculator:
     def test_initialize_calculator_invalid(self, user_input, expected_raises):
         with expected_raises:
             Calculator(user_input=user_input)
+
+    def test_initialize_calculator_rejects_t_cmb_override(self):
+        with pytest.raises(ValueError, match='T_cmb is fixed and cannot be set'):
+            Calculator(
+                telescope_and_environment={
+                    'T_cmb': {'value': 3, 'unit': 'K'}
+                }
+            )
+
     # TO DO: Add unit tests for the case where finetune=True
     @pytest.mark.parametrize(
         'param,new_value,derived_params_recalculated,expected_raises,finetuned',
@@ -171,16 +182,25 @@ class TestCalculator:
         'param,new_value,derived_params_recalculated,expected_raises,finetuned',
         [
             # Telescope and environment
-            ('surface_rms', 10 * u.micron, False,
-             pytest.raises(AttributeError),False),
+            ('surface_rms', 10 * u.micron, True, does_not_raise(),False),
             ('dish_radius', 30 * u.m, True, does_not_raise(),False),
-            ('eta_eff', 0.7, False, pytest.raises(AttributeError),False),
-            ('eta_ill', 0.7, False, pytest.raises(AttributeError),False),
-            ('eta_spill', 0.7, False, pytest.raises(AttributeError),False),
+            ('eta_eff', 0.7, True, does_not_raise(),False),
+            ('eta_ill', 0.7, True, does_not_raise(),False),
+            ('eta_spill', 0.7, True, does_not_raise(),False),
             ('T_cmb', 10 * u.K, False, pytest.raises(AttributeError),False),
-            ('T_amb', 100 * u.K, False, pytest.raises(AttributeError),False),
-            ('eta_block', 0.7, False, pytest.raises(AttributeError),False),
-            ('eta_pol', 0.7, False, pytest.raises(AttributeError),False)
+            ('T_amb', 100 * u.K, True, does_not_raise(),False),
+            ('eta_block', 0.7, True, does_not_raise(),False),
+            ('eta_pol', 0.7, True, does_not_raise(),False),
+
+            # default values with 1700 micron surface_rms results in divide by 0
+            ('surface_rms', 1700 * u.micron, True, pytest.raises(ValueError),False),
+            ('eta_eff', 0, False, pytest.raises(ValueOutOfRangeException),False),
+            # default values with 0.002 K T_amb results in too large noise temp 
+            ('T_amb', 0.002 * u.K, True, pytest.raises(ValueError),False),
+            ('eta_ill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
+            ('eta_spill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
+            ('eta_block', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
+            ('eta_pol', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
         ]
     )
     def test_update_properties_telescope_and_environment(self, param, new_value,
@@ -444,6 +464,29 @@ class TestCalculator:
         # # Verify that the units of the calculated integration time are in
         # units of time
         assert any(int_time.unit == x for x in [u.s, u.min, u.h])
+
+    @pytest.mark.parametrize('update_calculator', [True, False])
+    def test_calculate_t_integration_converts_temperature_sensitivity(
+            self, update_calculator, sensitivity, calculator):
+        temperature_sensitivity = 500 * u.K
+        expected_value, expected_unit = \
+            DataHelper.convert_temperature_to_flux_density(
+                calculator.user_input.obs_freq,
+                calculator.telescope_and_environment.dish_radius,
+                temperature_sensitivity,
+            )
+
+        calculator.calculate_t_integration(
+            temperature_sensitivity,
+            update_calculator=update_calculator,
+        )
+
+        if update_calculator:
+            assert calculator.user_input.sensitivity.unit == u.Unit(expected_unit)
+            assert calculator.user_input.sensitivity.value == \
+                pytest.approx(expected_value)
+        else:
+            assert calculator.user_input.sensitivity == sensitivity
 
     @pytest.mark.parametrize(
         'input_value,func_name',
