@@ -45,9 +45,28 @@ Exceptions
       ValueTooLowException(parameter : str, lower_value : float,
       units : Optional[str], message : Optional[str])
     }
+    class "<color:red>InstrumentNotApplicableException</color>" as exceptions.InstrumentNotApplicableException {
+      message : str
+      InstrumentNotApplicableException(instrument_name : str,
+      applicable_inst_name : str, message : Optional[str])
+    }
+    class "<color:red>InstrumentPreferenceListNotAllowed</color>" as exceptions.InstrumentPreferenceListNotAllowed {
+      message : str
+      InstrumentPreferenceListNotAllowed(incorrect_insts : list,
+      preference_list : list, available_instruments : list,
+      message : Optional[str])
+    }
 
     exceptions.ValueTooHighException --|> exceptions.ValueOutOfRangeException
     exceptions.ValueTooLowException --|> exceptions.ValueOutOfRangeException
-    exceptions --* data.Validator
-    exceptions --* calculator.Calculator
+
+    class "Validator" as data.Validator
+    class "Calculator" as calculator.Calculator
+    class "DataHelper" as utils.DataHelper
+    data.Validator ..> exceptions.UnitException
+    data.Validator ..> exceptions.ValueNotAllowedException 
+    data.Validator ..> exceptions.ValueOutOfRangeException
+    calculator.Calculator ..> exceptions.InstrumentNotApplicableException 
+    calculator.Calculator ..> exceptions.CalculatedValueInvalidWarning 
+    utils.DataHelper ..> exceptions.InstrumentPreferenceListNotAllowed  
     @enduml
