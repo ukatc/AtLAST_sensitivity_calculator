@@ -31,6 +31,9 @@ class ParameterSetup:
 
         # Make sure the user input doesn't contain any unexpected parameter names
         self._check_input_param_names(user_input)
+        
+        if 'T_cmb' in telescope_and_environment:
+            raise ValueError('T_cmb is fixed and cannot be set.')
 
         self.finetune = finetune
 

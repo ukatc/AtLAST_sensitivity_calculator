@@ -154,26 +154,30 @@ class Decorators:
 
             # Do special unit conversion if needed
             value = Decorators._special_unit_conversion(func.__name__, param_class, value)
-
             # Validate the new value
             DataHelper.validate(param_class, func.__name__, value)
 
             # Determine if the old and new values differ
             attribute = getattr(param_class, func.__name__)
             dirty = (attribute != value)
-
             # Update the parameter
             func(param_class, value, **kwargs)
             # Recalculate derived parameters and change instrument, if necessary
             if dirty:
-                old_inst_name = param_class._param_setup.chosen_instrument.name
+                old_instrument = param_class._param_setup.chosen_instrument
+                old_inst_name = old_instrument.name
                 param_class._param_setup.chosen_instrument = \
                     param_class._param_setup.get_chosen_instrument_class()
                 new_inst_name = param_class._param_setup.chosen_instrument.name
-                if old_inst_name != new_inst_name: 
+                try:
+                    param_class._param_setup._calculate_derived_parameters()
+                except ValueError:
+                    func(param_class, attribute, **kwargs)
+                    param_class._param_setup.chosen_instrument = old_instrument
+                    raise
+                if old_inst_name != new_inst_name:
                     print("Instrument has been changed from " + old_inst_name + " to " + \
                       new_inst_name + ".")
-                param_class._param_setup._calculate_derived_parameters()
 
         return do_update
 
