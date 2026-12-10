@@ -10,7 +10,7 @@ First, import the file helper class from the :mod:`utils <atlast_sc.utils>` modu
 
 
 Next, call :meth:`read_from_file <atlast_sc.utils.FileHelper.read_from_file>`,
-passing the directory (provide an absolute path, or a path relative to
+passing the directory (provide an empty string if the file is in the current directory, an absolute path or a path relative to the
 directory in which your Python script is running) and the name of the data file:
 
 .. code-block:: python

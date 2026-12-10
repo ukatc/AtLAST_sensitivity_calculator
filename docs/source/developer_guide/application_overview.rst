@@ -3,16 +3,26 @@ Application overview
 The sensitivity calculator consists of the calculator itself (a Python package) and a web application view of the calculator.
 An overview of each component is provided below.
 
-The overall calculation process begins with the creation of a Calculator object which is initialised with a set of
-default inputs. The user can then modify these inputs at will and run a calculation. Any unchanged parameters will 
-continue to use their default values. If the calculator is used via the Python command line interface (CLI), any of 
-the user input parameters can be changed before calculating the sensitivity/integration time. In the web user 
-interface (UI), the first calculation is done  with the default values and any specified user input parameters will 
-be considered within the calculations once the user clicks the "Calculate" button.
+The overall calculation process begins with the creation of a ``Calculator`` object which is initialised with a
+set of default inputs. The user can then modify these inputs at will and run a calculatoin. If the calculator is 
+used via the Python command line interface (CLI), any of the user input parameters can be changed before calculating 
+the sensitivity/integration time. Any unchanged parameters will retain their default values. In the web user 
+interface (UI), the first calculation is done with the default values and any specified user input parameters 
+will be considered within the calculations once the user clicks the "Calculate" button.
 
 Given the input parameters, the application will choose instrument specific equations for calculating
 sensitivity/integration time. The user can override instrument choice manually as described in the user guide
-(see :ref:`Instrument Selection <instrument selection>` section).
+(see :ref:`Instrument Selection <instrument selection>`).
+
+.. .. TODO::
+
+..     **ILGIN TO FOLLOW-UP**
+
+..     Based on the comments about removing the free-floating Python files (ASC-127), I assume this section will need
+..     a lot of revision?
+
+..     Could this also be moved to become part of the :doc:`Repository Overview <repository_overview>`, since the first
+..     section of the repository overview is the ``atlast_sc`` section?
 
 The calculator
 --------------
@@ -23,9 +33,8 @@ including default values, allowed values and units, and validation of user input
 In addition, the package includes utilities for reading input data from files and
 writing calculation output to files.
 
-The sections below describe the package's modules and classes. For instructions
-on using the ``atlast_sc`` Python package in an application or script, see the
-:doc:`Python package user guide <../user_guide/using_the_calculator>`.
+The following documentation describes the contents of the python package,
+information on using the Python package is provided in the :doc:`user guide <../user_guide/using_the_calculator>`.
 
 Packages and modules
 ^^^^^^^^^^^^^^^^^^^^
@@ -203,18 +212,20 @@ Exceptions
 
 Integration Overview
 --------------------
-The overall calculation process is starts with a creation of a Calculator object using the
-Calculator class. Initially, the calculator object is created with default values (unless
-initialised with custom values). If the calculator is used via the Python CLI, any of the user 
-input parameters can be changed before calculating the sensitivity/integration time. If 
-parameters are not changed, the calculations will be done with default values. In the web UI, 
-the first calculation is done with the default values and any specified user input parameters 
-will be considered within the calculations once the user clicks the "Calculate" button. 
+The overall calculation process starts by creating a ``Calculator`` object. Initially, 
+the calculator is created with default values unless initialised with custom values from an 
+input file. 
 
-The application will choose an instrument to use for calculating 
-sensitivity/integration time according to the user input parameters. The user can also change
-the chosen instrument manually. For more details about the instrument selection 
-process refer to the :ref:`Instrument Selection <instrument selection>` section.
+If the calculator is used via the Python CLI, inputs can be changed before calculating the 
+sensitivity/integration time. If parameters are not changed, the calculation uses the initial values.
+
+In the web UI, the first calculation is done with the default values. Any modified user
+input parameters are considered in the calculations once the user clicks the "Calculate" 
+button. 
+
+The application chooses an instrument for the sensitivity or integration time calculation based on
+the user inputs. Users can also change the chosen instrument manually. See
+:ref:`Instrument Selection <instrument selection>` for details.
 
 Once the instrument has been selected by the appropriate method, the calculator will use any 
 instrument specific equations or parameters -where available- to calculate sensitivity/integration 

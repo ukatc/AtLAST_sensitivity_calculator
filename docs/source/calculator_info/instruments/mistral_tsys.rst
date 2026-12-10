@@ -32,5 +32,5 @@ linear polarizations, as MISTRAL is not a polarimeter (yet)).
 Note that the NET estimates are **preliminary**. Also, given that this
 calculator assumes AtLAST’s excellent atmosphere, the presented values
 are a rather extreme extrapolation from SRT’s atmospheric conditions to
-Atacama desert conditions. So, this notebook should not be used to plan
+Atacama desert conditions. So, this calculator should not be used to plan
 actual observations with MISTRAL.

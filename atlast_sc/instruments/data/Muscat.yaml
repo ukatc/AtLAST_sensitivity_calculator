@@ -1,3 +1,4 @@
+# name and allowed_ranges are required for all instruments
 name: "Muscat"
 allowed_ranges:
   observing_frequency: 
@@ -6,6 +7,7 @@ allowed_ranges:
   bandwidth: 
     ranges: [(10-80)]
     unit: GHz
+# Include all constant parameters required by your instrument module here
 chip_efficiency: # pixel efficiency
   value: 0.7 
 cold_optics_efficiency: # due to the Lyot stop illumination for a F lambda sized horn
