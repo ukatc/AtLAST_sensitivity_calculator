@@ -4,12 +4,11 @@ Running the Web Client
 The web client can be accessed from https://senscalc.atlast.uio.no/.
 
 The web client can also be run locally on your computer by cloning
-the AtLAST Sensitivity Calculator and running the application directly.
+the AtLAST Sensitivity Calculator and running the application directly. This can be useful when adding new instruments to the calculator.
 
-Running the web client directly
--------------------------------
-To run the web client directly in your local development environment, you
-will first have to to clone the Sensitivity Calculator GitHub repository:
+Running the web client locally
+------------------------------
+To run the web client in your local development environment, first clone the Sensitivity Calculator GitHub repository:
 
 .. code-block:: bash
 

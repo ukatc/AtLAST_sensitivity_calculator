@@ -11,7 +11,8 @@ from atlast_sc_tests.utils import does_not_raise
 
 from atlast_sc.core.parameter_setup import ParameterSetup
 from atlast_sc.core.models import DerivedParams, CalculationInput
-from atlast_sc.core.exceptions import InstrumentNotApplicableException
+from atlast_sc.core.exceptions import InstrumentNotApplicableException, \
+                ValueOutOfRangeException, CalculatedValueInvalidWarning
 
 class TestCalculator:
 
@@ -116,6 +117,15 @@ class TestCalculator:
     def test_initialize_calculator_invalid(self, user_input, expected_raises):
         with expected_raises:
             Calculator(user_input=user_input)
+
+    def test_initialize_calculator_rejects_t_cmb_override(self):
+        with pytest.raises(ValueError, match='T_cmb is fixed and cannot be set'):
+            Calculator(
+                telescope_and_environment={
+                    'T_cmb': {'value': 3, 'unit': 'K'}
+                }
+            )
+
     # TO DO: Add unit tests for the case where finetune=True
     @pytest.mark.parametrize(
         'param,new_value,derived_params_recalculated,expected_raises,finetuned',
@@ -173,16 +183,25 @@ class TestCalculator:
         'param,new_value,derived_params_recalculated,expected_raises,finetuned',
         [
             # Telescope and environment
-            ('surface_rms', 10 * u.micron, False,
-             pytest.raises(AttributeError),False),
+            ('surface_rms', 10 * u.micron, True, does_not_raise(),False),
             ('dish_radius', 30 * u.m, True, does_not_raise(),False),
-            ('eta_eff', 0.7, False, pytest.raises(AttributeError),False),
-            ('eta_ill', 0.7, False, pytest.raises(AttributeError),False),
-            ('eta_spill', 0.7, False, pytest.raises(AttributeError),False),
+            ('eta_eff', 0.7, True, does_not_raise(),False),
+            ('eta_ill', 0.7, True, does_not_raise(),False),
+            ('eta_spill', 0.7, True, does_not_raise(),False),
             ('T_cmb', 10 * u.K, False, pytest.raises(AttributeError),False),
-            ('T_amb', 100 * u.K, False, pytest.raises(AttributeError),False),
-            ('eta_block', 0.7, False, pytest.raises(AttributeError),False),
-            ('eta_pol', 0.7, False, pytest.raises(AttributeError),False)
+            ('T_amb', 100 * u.K, True, does_not_raise(),False),
+            ('eta_block', 0.7, True, does_not_raise(),False),
+            ('eta_pol', 0.7, True, does_not_raise(),False),
+
+            # default values with 1700 micron surface_rms results in divide by 0
+            ('surface_rms', 1700 * u.micron, True, pytest.raises(CalculatedValueInvalidWarning),False),
+            ('eta_eff', 0, False, pytest.raises(ValueOutOfRangeException),False),
+            # default values with 0.002 K T_amb results in too large noise temp 
+            ('T_amb', 0.002 * u.K, True, pytest.raises(CalculatedValueInvalidWarning),False),
+            ('eta_ill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
+            ('eta_spill', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
+            ('eta_block', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
+            ('eta_pol', 1.1, False, pytest.raises(ValueOutOfRangeException),False),
         ]
     )
     def test_update_properties_telescope_and_environment(self, param, new_value,

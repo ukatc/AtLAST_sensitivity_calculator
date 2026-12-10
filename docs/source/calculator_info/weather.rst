@@ -4,7 +4,7 @@ Weather Calculations
 Atmospheric Model Grids
 -----------------------
 
-A grid of atmospheric temperature and opacity were calculated using `*am* models <https://zenodo.org/records/13748403>`__ for the Atacama Plateau (specifically using the configuration files for the Atacama Cosmology Telescope). The grids are created at water profile percentiles of 5%, 25%, 50%, 75% and 95% (where the percentiles indicate the percentage of time when the conditions are at least as dry as in the corresponding grid - see below for a conversion to precipitable water vapour). These grids contain the Rayleigh-Jeans brightness temperature of the sky, :math:`T_\mathrm{sky}(z=0)` and the sky opacity, :math:`\tau_0`, where these are both calculated at zenith. These are then interpolated to the observing frequency and percentile water column requested in the sensitivity calculator. In order to adjust these to the chosen elevation, the code calculates the atmospheric temperature, :math:`T_\mathrm{atm}`, and transmittance :math:`\mathfrak{t}` as a function of the zenith angle (90°-elevation)
+A grid of atmospheric temperatures and opacities were calculated using `*am* models <https://zenodo.org/records/13748403>`__ for the Atacama Plateau (specifically using the configuration files for the Atacama Cosmology Telescope). The grids are created at water profile percentiles of 5%, 25%, 50%, 75% and 95% (where the percentiles indicate the percentage of time when the conditions are at least as dry as in the corresponding grid - see below for a conversion to precipitable water vapour). These grids contain the Rayleigh-Jeans brightness temperature of the sky, :math:`T_\mathrm{sky}(z=0)` (where :math:`z` is the zenith angle) and the sky opacity, :math:`\tau_0`, where these are both calculated at zenith. These are then interpolated to the observing frequency and percentile water column requested in the sensitivity calculator. In order to adjust these to the chosen elevation, the code calculates the atmospheric temperature, :math:`T_\mathrm{atm}`, and transmittance :math:`\mathfrak{t}` as a function of the zenith angle (90°- elevation)
 
 .. math::
     T_\mathrm{atm} = \frac{T_\mathrm{sky}(z=0)}{1-e^{-\tau_0}}
@@ -21,7 +21,7 @@ The transmittance for the different weather conditions as a function of frequenc
     :align: center
     :width: 500px
 
-The sky temperature at the chosen elevation is then calculated from these terms. At this stage, the contribution from the temperature of the Cosmic Microwave Background, :math:`T_\mathrm{cmb}`, is also added, noting that this needs to be converted to a Rayleigh-Jeans brightness temperature for consistency.
+The sky temperature at the chosen elevation is then calculated from these terms.
 
 .. math::
     T_{sky} = (1-\mathfrak{t})\times T_{atm} + O(\nu, T_\mathrm{cmb})
@@ -31,7 +31,7 @@ Here, :math:`O(\nu, T)` converts a physical temperature to a Rayleigh-Jeans brig
 .. math::
     O(\nu, T) = T\frac{h\nu/kT}{\exp(h\nu/kT)-1}
 
-where :math:`\nu` is the observing frequency, :math:`h` is the Planck constant and :math:`k` is the Boltzmann constant.
+where :math:`\nu` is the observing frequency, :math:`h` is the Planck constant and :math:`k` is the Boltzmann constant. The contribution from the cosmic microwave background temperature, :math:`T_\mathrm{cmb}`, is included in the sky temperature calculation after conversion to a Rayleigh-Jeans brightness temperature.
 
 
 

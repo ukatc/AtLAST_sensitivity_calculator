@@ -15,6 +15,15 @@ class TelescopeAndEnvironmentParameters:
         Get the surface smoothness of the instrument
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.surface_rms.value
+
+    @surface_rms.setter
+    @Decorators.validate_and_update_params
+    def surface_rms(self, value):
+        """
+        Set the surface smoothness of the instrument
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.surface_rms.value = value
+        self._param_setup.calculation_inputs.telescope_and_environment.surface_rms.unit = value.unit
     
     @property
     def dish_radius(self):
@@ -39,12 +48,28 @@ class TelescopeAndEnvironmentParameters:
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_eff.value
     
+    @eta_eff.setter
+    @Decorators.validate_and_update_params
+    def eta_eff(self, value):
+        """
+        Set the forward efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_eff.value = value
+    
     @property
     def eta_ill(self):
         """
         Get the illumination efficiency
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_ill.value
+    
+    @eta_ill.setter
+    @Decorators.validate_and_update_params
+    def eta_ill(self, value):
+        """
+        Get the illumination efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_ill.value = value
     
     @property
     def eta_spill(self):
@@ -53,12 +78,28 @@ class TelescopeAndEnvironmentParameters:
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_spill.value
     
+    @eta_spill.setter
+    @Decorators.validate_and_update_params
+    def eta_spill(self, value):
+        """
+        Set the spillover efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_spill.value = value
+    
     @property
     def eta_block(self):
         """
         Get the lowered efficiency due to blocking
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_block.value
+
+    @eta_block.setter
+    @Decorators.validate_and_update_params
+    def eta_block(self, value):
+        """
+        Set the spillover efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_block.value = value
     
     @property
     def eta_pol(self):
@@ -67,8 +108,16 @@ class TelescopeAndEnvironmentParameters:
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.eta_pol.value
     
+    @eta_pol.setter
+    @Decorators.validate_and_update_params
+    def eta_pol(self, value):
+        """
+        Set the polarisation efficiency
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.eta_pol.value = value
+    
     ##############################################################
-    # Getters for environment parameters #
+    # Getters and setters for environment parameters #
     ##############################################################
 
     @property
@@ -84,6 +133,16 @@ class TelescopeAndEnvironmentParameters:
         Get the average ambient temperature
         """
         return self._param_setup.calculation_inputs.telescope_and_environment.T_amb.value
+    
+    @T_amb.setter
+    @Decorators.validate_and_update_params
+    def T_amb(self, value):
+        """
+        Set the average ambient temperature
+        """
+        self._param_setup.calculation_inputs.telescope_and_environment.T_amb.value = value
+        self._param_setup.calculation_inputs.telescope_and_environment.T_amb.unit = value.unit
+    
         
     def show(self):
         for name in dir(self.__class__):
