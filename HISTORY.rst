@@ -1,6 +1,7 @@
-2.1.1 (2026-12-10)
+2.1.0 (2026-12-10)
 ++++++++++++++++++
 **Code Improvements and Validation**
+- The telescope and environment parameters T_amb, surface_rms, eta_block, eta_ill, eta_spill, eta_eff, eta_pol are now modifiable.
 - Replaced the ValueError with CalculatedValueInvalidWarning when the calculated dish efficiency (eta_a) or noise temperature is zero.
 - Renamed `requested_inst_is_applicable` to `_requested_inst_is_applicable` to mark it as an internal helper.
 
