@@ -1,3 +1,28 @@
+2.1.1 (2026-12-10)
+++++++++++++++++++
+**Code Improvements and Validation**
+- Replaced the ValueError with CalculatedValueInvalidWarning when the calculated dish efficiency (eta_a) or noise temperature is zero.
+- Renamed `requested_inst_is_applicable` to `_requested_inst_is_applicable` to mark it as an internal helper.
+
+**Documentation**
+
+- Renamed the API reference from ``Public API`` to ``Python API`` and documented
+  the current calculator, parameter interfaces, derived calculation helpers, and
+  file helper.
+- Updated the package and class UML diagrams to reflect the current structure,
+  including separate package diagrams for the project, ``atlast_sc``, and the web
+  client. Replaced the outdated class diagrams with updated calculator, data model,
+  exceptions, and utilities diagrams.
+- Expanded the application overview to describe the calculation flow, instrument
+  selection, web client architecture, and REST API endpoints.
+- Updated the repository overview with changes from the 2.0.0-beta and 2.0.0
+  releases, and refreshed developer guidance on adding instruments, setting
+  instrument preferences, generating UML diagrams, and building the package.
+- Added links to the deployed Swagger UI and ReDoc pages, and updated the
+  documentation navigation.
+- Clarified in the user guide that resetting a calculator does not reset its
+  instrument preference order.
+
 2.0.0 (2026-11-30)
 ++++++++++++++++++
 **Code Improvements**

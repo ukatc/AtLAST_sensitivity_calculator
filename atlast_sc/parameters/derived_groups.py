@@ -3,20 +3,28 @@ from scipy.interpolate import RegularGridInterpolator
 import numpy as np
 import astropy.units as u
 from astropy import constants
+from atlast_sc.core.exceptions import CalculatedValueInvalidWarning
 
-# I'm not sure if this is the best place for this function.
-# It's needed both here and also in the instrument modules. 
-# Some validation is probably needed here. E.g. ensuring temperature and frequency have astropy units.
-def noise_temperature(temperature, frequency):
+# NOTE: This is not the best place for this function.
+# It's needed both here and also in the instrument modules. However, it makes more 
+# sense to have it here to avoid importing the Instrument module here. Might make
+# more sense to move it to a logical place in core.utils in the future.
+def noise_temperature(temperature, obs_freq):
     """
     Function to convert a thermodynamic temperature to a Rayleigh-Jeans brightness temperature.
     See e.g. equation 7.5 from Interferometry and Synthesis in Radio Astronomy.
-    Temperature and frequency will need to have astropy units. 
+
+    :param temperature: thermodynamic temperature
+    :type temperature: astropy.units.Quantity
+    :param obs_freq: observing frequency
+    :type obs_freq: astropy.units.Quantity
+    :return: Rayleigh-Jeans brightness temperature
+    :rtype: astropy.units.Quantity
     """
-    ratio = (constants.h*frequency)/(constants.k_B*temperature)
+    ratio = (constants.h*obs_freq)/(constants.k_B*temperature)
     noise_temp = temperature*(ratio/np.expm1(ratio))
     if noise_temp == 0:
-        raise ValueError("A modified parameter input has resulted in noise temperature " +
+        raise CalculatedValueInvalidWarning("A modified parameter input has resulted in noise temperature " +
                          "value of 0. Please check your modified parameter values and try " + 
                          "again.")
     return noise_temp
@@ -157,7 +165,7 @@ class Efficiencies:
             np.exp(-(4 * np.pi * surface_rms / wavelength)**2)
 
         if float(eta_a_quantity.value) == 0.0:
-            raise ValueError("A modified parameter input has resulted in eta_a (dish efficiency) value of 0. " \
+            raise CalculatedValueInvalidWarning("A modified parameter input has resulted in eta_a (dish efficiency) value of 0. " \
             "Please check your modified parameter values and try again.")
 
         return eta_a_quantity.value

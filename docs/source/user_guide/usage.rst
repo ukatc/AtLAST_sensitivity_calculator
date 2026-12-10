@@ -251,6 +251,10 @@ calculations. Should you choose to specify an order, you can do it through the c
 If you choose not to specify an order, the calculator will use the default order (``["Tifuun", "Muscat", "Mistral", "Finer", "Sepia", "Chai", "SRTQband", "Default", "Alma_wsu", "Alma"]``) 
 when making calculations.
 
+Not that there is no reset method for the instrument order preference.  To revert back to the default order, 
+you can either create a new ``Calculator`` instance or simply change the instrument order preference of 
+the ``Calculator`` object by setting a new value to the ``instrument_order_preference`` property.
+
 .. _section_unit_conversions:
 
 Conversion helper functions

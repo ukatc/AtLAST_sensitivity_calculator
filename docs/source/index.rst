@@ -74,13 +74,13 @@ This chapter is for the benefit of future developers of the software. It starts 
 
 Code Documentation
 ------------------
-This chapter details the :doc:`application programming interface (API) <code_docs/public_api>` for the software and :doc:`unified modelling language (UML) diagrams <code_docs/uml>` to illustrate the connections between the different modules.
+This chapter details the :doc:`application programming interface (API) <code_docs/python_api>` for the software and :doc:`unified modelling language (UML) diagrams <code_docs/uml>` to illustrate the connections between the different modules.
 
 .. toctree::
    :maxdepth: 1
    :caption: Code Documentation
    
-   code_docs/public_api
+   code_docs/python_api
    code_docs/uml
    code_docs/openapi
 

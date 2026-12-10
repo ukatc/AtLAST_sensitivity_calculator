@@ -260,17 +260,24 @@ to the ``available_instruments`` list.
 
 There is then a section in the configuration file where the default order of the instruments 
 for the calculations is set. The new instrument should be added to this list in the place that is
-preferred by the user. Note that this order will be considered as the default order of the instruments 
-for the calculations unless the user changes this order via the CLI. For more see the :ref:`user guide <section_instrument_priority_order>`
+preferred by the user. A newly created ``Calculator`` instance uses this list as its default instrument
+preference order. 
 
 .. code:: python
 
     self._instrument_order_preference = ["inst1", "inst2", "inst3", 
                               "inst4", your custom instrument name]
 
+Note that when the calculator is reset, the ``instrument_order_preference`` does not get reset
+to the default order, but remains as it was set by the user. For more see the :ref:`user guide <section_instrument_priority_order>`
 
-When the new instrument is added to the necessary sections mentioned above in the configuration file, 
-it will be available for selection in the calculator.
+.. code:: python
+    
+    from atlast_sc.calculator import Calculator
+
+    calculator = Calculator()
+    calculator.instrument_order_preference = [your custom instrument name, "inst1", "inst2", "inst3",
+                                "inst4"]
 
 
 Add the new instrument to the documentation

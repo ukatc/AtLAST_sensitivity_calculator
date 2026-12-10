@@ -1,5 +1,8 @@
 REST API
 ========
 
-A link to the REST API Swagger docs will appear here once the web application
-is hosted and running on a publicly available server.
+FastAPI generates an OpenAPI schema for the REST API. Interactive documentation is
+available at:
+
+* `Swagger UI <https://senscalc.atlast.uio.no/docs>`__
+* `ReDoc <https://senscalc.atlast.uio.no/redoc>`__

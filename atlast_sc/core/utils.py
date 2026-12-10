@@ -9,7 +9,8 @@ import astropy.units as u
 from astropy.constants import c
 from types import SimpleNamespace
 
-from atlast_sc.core.exceptions import InstrumentPreferenceListNotAllowed
+from atlast_sc.core.exceptions import InstrumentPreferenceListNotAllowed, \
+                                            CalculatedValueInvalidWarning
 
 class Decorators:
     """
@@ -171,7 +172,7 @@ class Decorators:
                 new_inst_name = param_class._param_setup.chosen_instrument.name
                 try:
                     param_class._param_setup._calculate_derived_parameters()
-                except ValueError:
+                except CalculatedValueInvalidWarning:
                     func(param_class, attribute, **kwargs)
                     param_class._param_setup.chosen_instrument = old_instrument
                     raise

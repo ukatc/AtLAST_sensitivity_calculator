@@ -108,7 +108,7 @@ class Calculator:
         # Check if the requested instrument can be selected given the 
         # existing user input parameters
         requested_inst_is_applicable = \
-            self.requested_inst_is_applicable(requested_inst_name)
+            self._requested_inst_is_applicable(requested_inst_name)
 
         # User inputted obs_freq and bandwidth are in range
         if requested_inst_is_applicable:
@@ -289,7 +289,7 @@ class Calculator:
         # Recalculate the derived parameters
         self._param_setup._calculate_derived_parameters()
 
-    def requested_inst_is_applicable(self, requested_inst_name):
+    def _requested_inst_is_applicable(self, requested_inst_name):
         """
         Check if the requested instrument can be selected to be used in the
         calculations. The already existing user input parameters will be 

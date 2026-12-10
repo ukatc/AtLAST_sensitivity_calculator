@@ -20,7 +20,7 @@ downloaded from this repository.
 
 Documentation on how to install the Sensitivity Calculator Python package can be found
 in the [``Python Package Installation Guide``](docs/source/user_guide/python_package_installation.rst). Information
-on using the Python package is provided in the [``Using the Calculator guide``](docs/source/user_guide/using_the_calculator.rst).
+on using the Python package is provided in the [``Using the Calculator guide``](docs/source/user_guide/usage.rst).
 
 See [``Running the Web Client``](docs/source/user_guide/running_the_web_client.rst) for instructions on
 setting up the Sensitivity Calculator web application.
