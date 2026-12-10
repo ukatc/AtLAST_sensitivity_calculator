@@ -9,13 +9,19 @@ from atlast_sc.core.exceptions import CalculatedValueInvalidWarning
 # It's needed both here and also in the instrument modules. However, it makes more 
 # sense to have it here to avoid importing the Instrument module here. Might make
 # more sense to move it to a logical place in core.utils in the future.
-def noise_temperature(temperature, frequency):
+def noise_temperature(temperature, obs_freq):
     """
     Function to convert a thermodynamic temperature to a Rayleigh-Jeans brightness temperature.
     See e.g. equation 7.5 from Interferometry and Synthesis in Radio Astronomy.
-    Temperature and frequency will need to have astropy units. 
+
+    :param temperature: thermodynamic temperature
+    :type temperature: astropy.units.Quantity
+    :param obs_freq: observing frequency
+    :type obs_freq: astropy.units.Quantity
+    :return: Rayleigh-Jeans brightness temperature
+    :rtype: astropy.units.Quantity
     """
-    ratio = (constants.h*frequency)/(constants.k_B*temperature)
+    ratio = (constants.h*obs_freq)/(constants.k_B*temperature)
     noise_temp = temperature*(ratio/np.expm1(ratio))
     if noise_temp == 0:
         raise CalculatedValueInvalidWarning("A modified parameter input has resulted in noise temperature " +
