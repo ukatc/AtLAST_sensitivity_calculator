@@ -60,11 +60,6 @@ class InstrumentConfig:
     def instrument_order_preference(self):
         return self._instrument_order_preference
 
-    @instrument_order_preference.setter
-    @Decorators.validate_inst_preference_list
-    def instrument_order_preference(self, list):
-        self._instrument_order_preference = list
-
     def load_instrument_class(self, path, python_package_dir, details):
         """
         (ASC-79)
