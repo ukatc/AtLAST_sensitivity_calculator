@@ -247,13 +247,14 @@ class Calculator:
         if sensitivity is not None:
             # Convert sensitivity value if it's in special unit
             sensitivity = Decorators._special_unit_conversion('sensitivity', self.user_input, sensitivity)
+            DataHelper.validate(self.user_input, 'sensitivity', sensitivity)
+
             if update_calculator:
                 self.user_input.sensitivity = sensitivity
-            else:
-                DataHelper.validate(self, 'calculated_sensitivity', sensitivity)
+
         else:
             sensitivity = self.user_input.sensitivity
-        
+
         t_int_result = (self.derived_parameters.sefd / (sensitivity * self.derived_parameters.eta_s)) ** 2 \
                 / (self.user_input.n_pol * self.user_input.bandwidth)
 
