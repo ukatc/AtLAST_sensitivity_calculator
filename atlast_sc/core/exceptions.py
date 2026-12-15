@@ -124,7 +124,7 @@ class InstrumentPreferenceListNotAllowed(ValueError):
         preference_list = list(preference_list)
         available_instruments = list(available_instruments)
 
-        self.message = self.message \
+        self.message = message \
             if message \
             else f"Instrument/s '{incorrect_insts}' provided in the preference order list" \
                  f" is not applicable. Please revise the preference list.\n" \
