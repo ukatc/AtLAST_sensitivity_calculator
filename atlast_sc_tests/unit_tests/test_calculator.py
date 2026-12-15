@@ -126,6 +126,40 @@ class TestCalculator:
                 }
             )
 
+    def test_initialize_calculator_converts_special_units(self):
+        obs_freq = 100 * u.GHz
+        bandwidth = 10 * u.km / u.s
+        sensitivity = 1 * u.mK
+        dish_radius = 30 * u.m
+        expected_bandwidth_value, expected_bandwidth_unit = \
+            DataHelper.convert_velocity_to_frequency(obs_freq, bandwidth)
+        expected_sensitivity_value, expected_sensitivity_unit = \
+            DataHelper.convert_temperature_to_flux_density(
+                obs_freq, dish_radius, sensitivity
+            )
+
+        calculator = Calculator(
+            user_input={
+                'obs_freq': {'value': obs_freq.value, 'unit': str(obs_freq.unit)},
+                'bandwidth': {'value': bandwidth.value, 'unit': str(bandwidth.unit)},
+                'sensitivity': {
+                    'value': sensitivity.value,
+                    'unit': str(sensitivity.unit),
+                },
+            },
+            telescope_and_environment={
+                'dish_radius': {
+                    'value': dish_radius.value,
+                    'unit': str(dish_radius.unit),
+                },
+            },
+        )
+
+        assert calculator.user_input.bandwidth.to(expected_bandwidth_unit).value \
+            == pytest.approx(expected_bandwidth_value)
+        assert calculator.user_input.sensitivity.to(expected_sensitivity_unit).value \
+            == pytest.approx(expected_sensitivity_value)
+
     # TO DO: Add unit tests for the case where finetune=True
     @pytest.mark.parametrize(
         'param,new_value,derived_params_recalculated,expected_raises,finetuned',
