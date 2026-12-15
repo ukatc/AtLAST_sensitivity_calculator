@@ -1,10 +1,11 @@
 import os
 import functools
 import json
+from itertools import chain
 from pathlib import Path
 from yaml import load, Loader, safe_load
 from numpy import log, pi
-from astropy.units import Unit
+from astropy.units import Unit, Quantity
 import astropy.units as u
 from astropy.constants import c
 from types import SimpleNamespace
@@ -247,6 +248,33 @@ class Decorators:
                         value = u.Quantity(float(value), unit)
 
         return value
+
+    
+    def _modify_user_input_with_converted_values(user_input, telescope_and_environment):
+        """
+        Converts special unit parameters to an equivalent
+        value in their respective units and replaces the old value
+        with the converted value in the user input model.
+        """
+
+        obs_freq = user_input.obs_freq.value
+        bandwidth = user_input.bandwidth.value
+        sensitivity = user_input.sensitivity.value
+        dish_radius = telescope_and_environment.dish_radius.value
+
+        special_units = [x for x in chain(*DataHelper.special_params_and_units.values()) if x]
+
+        # Convert velocity to frequency
+        if bandwidth.unit in special_units:
+            bandw_val, bandw_unit = DataHelper.convert_velocity_to_frequency(obs_freq, bandwidth)
+            user_input.bandwidth.value = Quantity(bandw_val, bandw_unit)
+            user_input.bandwidth.unit = bandw_unit
+        if sensitivity.unit in special_units:
+            flux_dens_val, flux_dens_unit = DataHelper.convert_temperature_to_flux_density(
+                                                            obs_freq, dish_radius, sensitivity)
+            user_input.sensitivity.value = Quantity(flux_dens_val, flux_dens_unit)
+            user_input.sensitivity.unit = flux_dens_unit
+        return user_input
 
     def _special_unit_conversion_for_results(param_name, param_class, value):
         """

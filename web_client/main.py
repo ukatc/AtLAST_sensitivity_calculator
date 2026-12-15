@@ -58,9 +58,6 @@ async def sensitivity(api_user_input: APIUserInput):
 
     user_input = _unpack_api_user_input(api_user_input)
 
-    # Convert special unit parameters to default unit equivalent
-    user_input = utils.modify_user_input_with_converted_values(user_input)
-
     try:
         return calculator.do_calculation(
             user_input,
@@ -76,9 +73,6 @@ async def sensitivity(api_user_input: APIUserInput):
 async def t_int(api_user_input: APIUserInput):
 
     user_input = _unpack_api_user_input(api_user_input)
-
-    # Convert special unit parameters to default unit equivalent
-    user_input = utils.modify_user_input_with_converted_values(user_input)
 
     try:
         return calculator.do_calculation(
