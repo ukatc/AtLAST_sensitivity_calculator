@@ -1,6 +1,7 @@
 import copy, re
 from atlast_sc.core.models import UserInput, TelescopeAndEnvironment, DerivedParams
 from atlast_sc.core.models import CalculationInput, CalculationResult
+from atlast_sc.core.utils import Decorators
 
 from atlast_sc.instruments.config import InstrumentConfig
 
@@ -40,7 +41,8 @@ class ParameterSetup:
         # Parameters
         new_user_input = UserInput(**user_input)
         new_telescope_and_environment = TelescopeAndEnvironment(**telescope_and_environment)
-
+        new_user_input = Decorators._modify_user_input_with_converted_values(new_user_input, new_telescope_and_environment)
+        
         self._calculation_inputs = \
             CalculationInput(user_input=new_user_input,
                              telescope_and_environment=new_telescope_and_environment)
